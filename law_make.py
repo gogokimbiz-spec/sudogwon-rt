@@ -22,10 +22,20 @@ if miss or len(C['story']) != 4:
 C['story'] = [[str(k), str(v)] for k, v in C['story']]
 C.update({'day': DAY, 'made': datetime.date.today().isoformat(), 'date': C['court_date'],
           'case': f"대법원 {C['court_date']} 선고 {C['case_no']} {C.get('case_name', '')} · {C.get('result', '')}".replace('  ', ' ').strip(' ·')})
+used = json.load(open(USED, encoding='utf-8')) if os.path.exists(USED) else []
+# 2026-11-30: 이미 다른 날 게시한 사건이면 카드를 만들지 않고 이번 회차를 건너뜀
+# (11-27 예약 작업이 11-26 과 같은 2026다203484 를 다시 골라 11-30 에 같은 내용이 또 게시됐던 일 재발 방지)
+norm = lambda s: re.sub(r'\s', '', str(s or ''))
+dup = [u for u in used if norm(u.get('case_no')) == norm(C['case_no']) and u.get('day') != DAY]
+if dup:
+    for p in (JS, PNG):
+        if os.path.exists(p): os.remove(p)
+    open(SKIP, 'w', encoding='utf-8').write(f"중복 판례: {C['case_no']} 는 {dup[0]['day']} 에 이미 게시함\n")
+    print(f"::warning::{C['case_no']} 는 {dup[0]['day']} 에 이미 쓴 판례라 {DAY} 카드는 건너뜁니다 (cards/law/{DAY}.skip)")
+    sys.exit(0)
 if os.path.exists(SKIP): os.remove(SKIP)
 json.dump(C, open(JS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 make(C, PNG)
-used = json.load(open(USED, encoding='utf-8')) if os.path.exists(USED) else []
 used = [u for u in used if u.get('day') != DAY] + [{'day': DAY, 'case_no': C['case_no']}]
 json.dump(used, open(USED, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f"이번 주 판례: {C['case_no']} → {JS}, {PNG}")
