@@ -10,6 +10,7 @@ raw = json.load(open(sys.argv[1], encoding='utf-8'))
 OUT = sys.argv[2]
 SITE = 'https://gogokimbiz-spec.github.io/sudogwon-rt/'
 BLOG = 'https://sudogwon-rt.blogspot.com/'
+NB = '<a class="nbrief" href="https://blog.naver.com/data_jaetech_" target="_blank" rel="noopener"><span class="nl">N</span><span class="nt"><b>네이버 블로그에서 깊게 보기</b><small>월 청약 분석 · 화 주간 흐름 · 목 단지 분석 · 금 부동산 제도</small></span><span class="ng">보러 가기 ›</span></a>'   # 네이버 블로그 버튼 (2026-12-01, class nbrief – a.brief 스크립트가 안 건드림)
 names = json.load(open(os.path.join(HERE, 'names.json'), encoding='utf-8'))
 geo = json.load(open(os.path.join(HERE, 'geo.json'), encoding='utf-8'))
 codes = sorted(f['properties']['c'] for f in geo['features'])
@@ -89,6 +90,12 @@ td.n,th.n{text-align:right}td.n{white-space:nowrap;font-variant-numeric:tabular-
 .brief b{font-size:18px;line-height:1.3;color:#fff}.brief small{font-size:13px;color:#d6e2f2}
 .brief .bg{background:#ff5c5c;color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;white-space:nowrap}
 @media (max-width:520px){.brief{padding:14px}.brief .bi{display:none}.brief b{font-size:16px}.brief .bg{padding:8px 12px}}
+.nbrief{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 16px;border-radius:14px;text-decoration:none;color:var(--fg);background:var(--panel);border:1.5px solid #03c75a}
+.nbrief:hover{background:rgba(3,199,90,.07)}.nbrief:focus-visible{outline:3px solid #03c75a;outline-offset:2px}
+.nbrief .nl{flex:none;width:30px;height:30px;border-radius:8px;background:#03c75a;color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center;font-family:Arial,sans-serif}
+.nbrief .nt{flex:1;min-width:0;display:grid;gap:1px}.nbrief b{font-size:15px;color:var(--fg)}.nbrief small{font-size:12.5px;color:var(--muted)}
+.nbrief .ng{color:#03a94d;font-weight:800;white-space:nowrap;font-size:14px}
+@media (max-width:520px){.nbrief{padding:11px 12px}.nbrief b{font-size:14px}.nbrief small{display:none}}
 .regs{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.88rem}footer{font-size:.78rem;color:var(--muted)}
 """
 def page(title, desc, canon, body):
@@ -145,7 +152,7 @@ for c in codes:
     desc = ' '.join(s)[:150]
     body = f"""<nav><a href="{SITE}">수도권 실거래 지도</a> › <a href="index.html">지역별</a> › {esc(nm)}</nav>
 <header><h1>{esc(fn)} 아파트 실거래가</h1><div class="s">{last.year}년 {last.month}월 {last.day}일 계약분까지 · 매일 아침 갱신</div></header>
-<a class="brief" href="https://sudogwon-rt.blogspot.com/"><span class="bi">📝</span><span class="bt"><span class="bp">매일 아침 업데이트</span><b>오늘 블로그 브리핑 보기</b><small>전날 신고가 · 거래가 TOP 20 · 오늘의 부동산 뉴스</small></span><span class="bg">보기 ›</span></a>
+<a class="brief" href="https://sudogwon-rt.blogspot.com/"><span class="bi">📝</span><span class="bt"><span class="bp">매일 아침 업데이트</span><b>오늘 블로그 브리핑 보기</b><small>전날 신고가 · 거래가 TOP 20 · 오늘의 부동산 뉴스</small></span><span class="bg">보기 ›</span></a>{NB}
 <section class="p"><div class="k">
 <div><span class="s">최근 30일 매매</span><b>{len(cur):,}건</b></div>
 <div><span class="s">3.3㎡당 매매 중앙값</span><b>{man(m1)}</b><span class="s">직전 30일 대비 {chg_html or '-'}</span></div>
@@ -158,14 +165,14 @@ for c in codes:
 {f'<section class="p"><h2>최근 30일 거래 많은 단지</h2><div class="t"><table><tr><th>단지</th><th class="n">거래</th><th class="n">거래가 중앙값</th><th class="n">3.3㎡당</th></tr>{top_html}</table></div></section>' if top else ''}
 <section class="p"><h2>월별 추이</h2><div class="t"><table><tr><th>월</th><th class="n">매매</th><th class="n">3.3㎡당 매매</th><th class="n">전세</th><th class="n">3.3㎡당 전세</th></tr>{mrows}</table></div><p class="s">이번 달은 아직 신고 중이라 건수가 적게 보입니다.</p></section>
 <section class="p"><h2>최근 거래 {len(recent)}건</h2><div class="t"><table><tr><th>계약일</th><th>단지</th><th class="n">전용·층</th><th class="n">거래가</th></tr>{rec_html}</table></div></section>
-<a class="brief" href="https://sudogwon-rt.blogspot.com/"><span class="bi">📝</span><span class="bt"><span class="bp">놓치지 마세요</span><b>오늘 블로그 브리핑 보기</b><small>전날 신고가 · 거래가 TOP 20 · 오늘의 부동산 뉴스</small></span><span class="bg">보기 ›</span></a>
+<a class="brief" href="https://sudogwon-rt.blogspot.com/"><span class="bi">📝</span><span class="bt"><span class="bp">놓치지 마세요</span><b>오늘 블로그 브리핑 보기</b><small>전날 신고가 · 거래가 TOP 20 · 오늘의 부동산 뉴스</small></span><span class="bg">보기 ›</span></a>{NB}
 <section class="p"><h2>다른 지역 실거래가</h2>{region_links(c)}</section>"""
     open(os.path.join(OUT, 'r', f'{c}.html'), 'w', encoding='utf-8').write(page(title, desc, f'{SITE}r/{c}.html', body))
     index_rows.append(f'<tr><td><a href="{c}.html">{esc(nm)}</a></td><td class="n">{len(cur):,}</td><td class="n">{man(m1)}</td><td class="n">{"" if chg is None else f"<span class=\"{"up" if chg > 0 else "down"}\">{chg:+.1f}%</span>"}</td><td class="n">{len(nh)}</td></tr>')
 
 body = f"""<nav><a href="{SITE}">수도권 실거래 지도</a> › 지역별</nav>
 <header><h1>수도권 시군구별 아파트 실거래가</h1><div class="s">{last.year}년 {last.month}월 {last.day}일 계약분까지 · 매일 아침 갱신</div></header>
-<a class="brief" href="https://sudogwon-rt.blogspot.com/"><span class="bi">📝</span><span class="bt"><span class="bp">매일 아침 업데이트</span><b>오늘 블로그 브리핑 보기</b><small>전날 신고가 · 거래가 TOP 20 · 오늘의 부동산 뉴스</small></span><span class="bg">보기 ›</span></a>
+<a class="brief" href="https://sudogwon-rt.blogspot.com/"><span class="bi">📝</span><span class="bt"><span class="bp">매일 아침 업데이트</span><b>오늘 블로그 브리핑 보기</b><small>전날 신고가 · 거래가 TOP 20 · 오늘의 부동산 뉴스</small></span><span class="bg">보기 ›</span></a>{NB}
 <section class="p">{region_links()}</section>
 <section class="p"><h2>최근 30일 한눈에 보기</h2><div class="t"><table><tr><th>지역</th><th class="n">매매</th><th class="n">3.3㎡당</th><th class="n">직전 30일 대비</th><th class="n">신고가</th></tr>{''.join(index_rows)}</table></div></section>"""
 open(os.path.join(OUT, 'r', 'index.html'), 'w', encoding='utf-8').write(
