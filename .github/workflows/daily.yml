@@ -81,7 +81,7 @@ jobs:
     needs: check
     if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120   # 2026-12-03: 할 일이 늘어 60분을 넘겨 취소된 날이 생김(11-28 등)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
