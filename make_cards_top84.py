@@ -79,7 +79,7 @@ def fit_lines(d, text, maxw, sizes):
 
 def draw(rows, area_name, ym, out_png, size='84'):
     """실거래·신고가 카드와 같은 디자인(card_style slate): 머리말 + 4×4 칸 + 노란 버튼 + 아래 출처·아이디 (2026-11-18)"""
-    os.environ.setdefault('CARD_THEME', 'slate')
+    os.environ['CARD_THEME'] = 'light'                     # 2026-12-03 사용자: TOP 16 은 밝은 바탕 (daily.yml 의 slate 보다 우선)
     sys.path.insert(0, HERE); import card_style as C
     y_, m_ = int(ym[:4]), int(ym[5:7])
     im, d = C.canvas(); W_, SH_ = C.W, C.SH
@@ -95,10 +95,10 @@ def draw(rows, area_name, ym, out_png, size='84'):
     for i, (region, apt, umd, price, area) in enumerate(rows):
         cx, cy = gx0 + (cw + gp) * (i % 4), gy0 + (ch + gp) * (i // 4)
         hot = i < 3
-        d.rounded_rectangle((cx, cy, cx + cw, cy + ch), 12, fill=C.T.get('card', C.T['bg']), outline=C.ORANGE if hot else C.LINE, width=3 if hot else 2)
+        d.rounded_rectangle((cx, cy, cx + cw, cy + ch), 12, fill=C.T.get('card', C.T['bg']), outline=C.T['big'] if hot else C.LINE, width=3 if hot else 2)
         pad = 14
         rk = f'{i + 1:02d}'; fr = F(34, 'Black')
-        d.text((cx + pad, cy + 8), rk, font=fr, fill=C.ORANGE if hot else C.INK)
+        d.text((cx + pad, cy + 8), rk, font=fr, fill=C.T['big'] if hot else C.INK)
         C.chip(d, F, cx + pad + d.textlength(rk, font=fr) + 10, cy + 14, place(region, umd), size=21)
         nm = re.sub(r'\([^()]*\d+동\)', '', apt).strip() or apt     # '현대14차(203,204,205,206동)' → '현대14차'
         fn, lines = fit_lines(d, nm, cw - pad * 2, [32, 30, 28, 26])
@@ -107,7 +107,7 @@ def draw(rows, area_name, ym, out_png, size='84'):
             d.text((cx + pad, ny), ln, font=fn, fill=C.INK); ny += fn.size + 4
         pt = f'{price / 10000:.2f}억'; pf = F(50, 'Black')
         while d.textlength(pt, font=pf) > cw - pad * 2 - 8 and pf.size > 36: pf = F(pf.size - 2, 'Black')
-        d.text((cx + cw - pad - d.textlength(pt, font=pf), cy + ch - pf.size - 24), pt, font=pf, fill=C.ORANGE if hot else C.INK)
+        d.text((cx + cw - pad - d.textlength(pt, font=pf), cy + ch - pf.size - 24), pt, font=pf, fill=C.T['big'] if hot else C.INK)
     cm = '우리 동네 실거래가 → 프로필 링크'
     d.rounded_rectangle((40, CTA_TOP, W_ - 40, CTA_TOP + 64), 10, fill=C.ORANGE)
     d.text(((W_ - d.textlength(cm, font=F(32))) / 2, CTA_TOP + 9), cm, font=F(32),
