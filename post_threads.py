@@ -45,7 +45,7 @@ def save_token(new):
 
 
 def wait_ready(cid):
-    for _ in range(30):
+    for _ in range(72):
         st = api(cid, {'fields': 'status,error_message'})
         if st.get('status') == 'FINISHED': return
         if st.get('status') in ('ERROR', 'EXPIRED'): raise RuntimeError(f'미디어 처리 실패: {cid} {st}')
@@ -144,7 +144,10 @@ for p in P.get('posts') or []:
     if first in recent:
         print('이미 올라간 게시물이라 건너뜁니다.'); continue
     try:
-        if len(urls) == 1:
+        vurl = os.environ.get('THREADS_VIDEO_URL', '').strip() if p['key'] == 'law' else ''
+        if vurl:   # 판례는 릴스 영상으로 올림 (2026-12-03)
+            cid = api('me/threads', {'media_type': 'VIDEO', 'video_url': vurl, 'text': text}, post=True)['id']
+        elif len(urls) == 1:
             cid = api('me/threads', {'media_type': 'IMAGE', 'image_url': urls[0], 'text': text}, post=True)['id']
         else:
             kids = []
