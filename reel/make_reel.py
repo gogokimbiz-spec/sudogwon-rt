@@ -8,6 +8,7 @@
       right  : 사건 상대방 오른쪽 (같은 목록)
       winner : left 또는 right (없으면 환호·울음 없이 판결만)
       doc    : 승 장면에 붙는 문서 이름표 (선택)
+      title_bg / tip_bg : 첫 화면·TIP 화면 배경 (선택, 위 bg 이름. 기본 도로·공원)
     hl: 강조할 짧은 단어 목록 (없으면 blog.keywords 단어)
 - 에셋: reel/spr/*.png (캐릭터·소품), reel/bg/*.jpg (배경), fonts/NotoSansCJKkr-*.otf
 - 음악·효과음은 코드로 합성(저작권 없음). ffmpeg 필요.
@@ -40,6 +41,8 @@ S = card.get('scene') or {}
 BGN = {'court': 0, 'apt': 1, 'aptbldg': 2, 'park': 3, 'empty': 4, 'dev': 5, 'farm': 6, 'lot': 7, 'road': 8,
        'shop': 9, 'site': 10, 'office': 11, 'aptdoor': 12}
 BG_MAIN = BGN.get(S.get('bg'), 3)
+BG_TITLE = BGN.get(S.get('title_bg'), 8)   # 첫 화면 배경 (기본: 도로)
+BG_TIP = BGN.get(S.get('tip_bg'), 3)       # TIP 화면 배경 (기본: 공원)
 LEFT, RIGHT = S.get('left', 'coin'), S.get('right', 'tax')
 WIN = S.get('winner') if S.get('winner') in ('left', 'right') else None
 NAME = {'coin': '소유자', 'tax': '과세관청', 'landlord': '집주인', 'tenant': '세입자', 'realtor': '공인중개사'}
@@ -111,7 +114,7 @@ def tags(img, items):
 
 # ---------- 장면 ----------
 def scene(kind, tl, t):
-    hi = bg({'title': 8, 'gi': BG_MAIN, 'seung': BG_MAIN, 'jeon': 0, 'gyeol': 0, 'tip': 3}[kind]).copy(); tg = []
+    hi = bg({'title': BG_TITLE, 'gi': BG_MAIN, 'seung': BG_MAIN, 'jeon': 0, 'gyeol': 0, 'tip': BG_TIP}[kind]).copy(); tg = []
     bob = -int(5 * math.sin(t * 5) ** 2); sl = lambda a, b, dur=0.5: a + (b - a) * ease(tl / dur)
     if kind == 'title':
         cx = -110 + min(tl / 1.8, 1) * 510
