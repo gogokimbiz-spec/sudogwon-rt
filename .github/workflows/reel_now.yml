@@ -1,0 +1,47 @@
+name: 릴스 다시 올리기 (수동)
+
+# 판례 카드로 릴스 영상을 다시 만들어 인스타에 릴스만 올립니다 (블로그·카톡·스레드는 건드리지 않음).
+# 같은 캡션의 게시물이 최근에 이미 있으면 건너뛰므로, 잘못 올라간 릴스는 먼저 인스타에서 지워야 합니다.
+on:
+  workflow_dispatch:
+    inputs:
+      card:
+        description: '영상으로 만들 판례 카드 JSON 경로 (비우면 가장 최근 cards/law/*.json)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 영상 만들기
+        run: |
+          which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q numpy pillow
+          F="${{ inputs.card }}"
+          [ -n "$F" ] || F=$(ls cards/law/20*.json | grep -v used.json | tail -1)
+          echo "카드: $F"
+          mkdir -p reel_test
+          python reel/make_reel.py "$F" reel_test/reel.mp4 cards/law/used.json
+          ls -la reel_test/reel.mp4
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A reel_test && git commit -q -m "릴스 시험 영상" || true
+          git pull -q --rebase --autostash && git push -q
+          echo "VIDEO_URL=https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)/reel_test/reel.mp4" >> "$GITHUB_ENV"
+          echo "SITE=https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)/law_now/" >> "$GITHUB_ENV"
+      - name: 인스타 릴스 게시
+        env:
+          VIDEO_URL: ${{ env.VIDEO_URL }}
+          SITE_URL: ${{ env.SITE }}
+          FORCE: '1'
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 post_reel.py
