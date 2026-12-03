@@ -227,10 +227,10 @@ jobs:
           python make_cards_cy2.py site/cheongyak/summary.json site/cheongyak/cards_wed --mode=wed || echo '수요일 청약 카드 실패'
           # 목요일 가점 커트라인 카드는 2026-11-26 사용자 요청으로 중단 (블로그·카톡·인스타·스레드 모두)
           python make_cards_cy2.py site/cheongyak/summary.json site/cheongyak/cards_sat --mode=sat || echo '토요일 청약 카드 실패'
-      - name: 부동산 판례 카드 (월·목 – 금·수 저녁에 law.yml 이 만든 것)
+      - name: 부동산 판례 카드 (사용 안 함 – law.yml 이 월·목 11시쯤 게시)
         continue-on-error: true
         run: |
-          case "$(TZ=Asia/Seoul date +%u)" in 1|4) ;; *) false;; esac || { echo '오늘은 판례 카드가 없는 요일입니다'; exit 0; }
+          echo '판례 카드는 law.yml 이 월·목 11시쯤 따로 게시합니다 (12-03)'; exit 0
           D=$(TZ=Asia/Seoul date +%Y-%m-%d)
           if [ -f "cards/law/$D.skip" ] || [ ! -f "cards/law/$D.json" ]; then echo "이번 주 판례 카드 없음 ($D)"; exit 0; fi
           mkdir -p site/law && cp "cards/law/$D.png" site/law/card.png
@@ -396,7 +396,7 @@ jobs:
         run: |
           if [ ! -f site/jeonse/summary.json ]; then echo '오늘 전세 카드가 없어 글을 건너뜁니다'; exit 0; fi
           python post_blogger_jeonse.py site/jeonse/summary.json
-      - name: 부동산 판례 블로그 글 (월·목)
+      - name: 부동산 판례 블로그 글 (사용 안 함 – law.yml)
         continue-on-error: true
         env:
           BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
@@ -527,7 +527,7 @@ jobs:
         run: |
           curl -sf "${{ needs.deploy.outputs.page_url }}jeonse/summary.json?t=$(date +%s)" -o jeonse_summary.json || curl -sf "https://gogokimbiz-spec.github.io/sudogwon-rt/jeonse/summary.json?t=$(date +%s)" -o jeonse_summary.json || true
           python3 kakao_send_jeonse.py jeonse_summary.json
-      - name: 부동산 판례 카톡 (월·목)
+      - name: 부동산 판례 카톡 (사용 안 함 – law.yml)
         if: ${{ !cancelled() }}
         continue-on-error: true
         env:
@@ -536,7 +536,7 @@ jobs:
           KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
-          case "$(TZ=Asia/Seoul date +%u)" in 1|4) ;; *) false;; esac || { echo '오늘은 판례 카톡이 없는 요일입니다'; exit 0; }
+          echo '판례 카톡은 law.yml 이 월·목 11시쯤 보냅니다 (12-03)'; exit 0
           curl -sf "${{ needs.deploy.outputs.page_url }}law/summary.json?t=$(date +%s)" -o law_summary.json || curl -sf "https://gogokimbiz-spec.github.io/sudogwon-rt/law/summary.json?t=$(date +%s)" -o law_summary.json || true
           python3 kakao_send_law.py law_summary.json
       - name: 기업재무 카톡 (토)
