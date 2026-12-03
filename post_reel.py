@@ -51,11 +51,12 @@ else:
     P = json.load(urllib.request.urlopen(f'{SITE}insta/posts.json?t={int(time.time())}', timeout=30))
     law = [p for p in P.get('posts', []) if p.get('key') == 'law']
     if not law: sys.exit('posts.json 에 판례(law) 게시물이 없습니다')
-    cap = law[0]['caption']; url = SITE + 'law/reel.mp4'
+    cap = law[0]['caption']; url = os.environ.get('VIDEO_URL', '').strip() or SITE + 'law/reel.mp4'
     first = cap.split('\n')[0].strip()
+    if os.environ.get('FORCE') == '1': first = None   # 일부러 다시 올릴 때 (중복 확인 건너뜀)
     try:
         for m in api(f'{UID}/media', {'fields': 'caption', 'limit': 15}).get('data', []):
-            if (m.get('caption') or '').split('\n')[0].strip() == first:
+            if first and (m.get('caption') or '').split('\n')[0].strip() == first:
                 print('이미 올라간 게시물이라 건너뜁니다.'); sys.exit(0)
     except SystemExit: raise
     except Exception as e:
