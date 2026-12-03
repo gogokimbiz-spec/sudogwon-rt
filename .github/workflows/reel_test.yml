@@ -1,0 +1,45 @@
+name: 릴스 시험 (게시 안 함)
+
+# 판례 카드로 릴스 영상을 만들어 보고(make_reel.py), 인스타가 그 영상을 받아 릴스로 처리할 수 있는지 확인합니다.
+# 릴스 '컨테이너'만 만들고 FINISHED 인지 확인하며, 실제 게시(media_publish)는 하지 않습니다.
+# 영상은 reel_test/reel.mp4 로 저장소에 올라갑니다 (인스타가 받아갈 공개 주소가 필요하므로).
+
+on:
+  workflow_dispatch:
+    inputs:
+      card:
+        description: '영상으로 만들 판례 카드 JSON 경로 (비우면 가장 최근 cards/law/*.json)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 영상 만들기
+        run: |
+          pip install -q numpy pillow
+          F="${{ inputs.card }}"
+          [ -n "$F" ] || F=$(ls cards/law/20*.json | grep -v used.json | tail -1)
+          echo "카드: $F"
+          mkdir -p reel_test
+          python reel/make_reel.py "$F" reel_test/reel.mp4 cards/law/used.json
+          ls -la reel_test/reel.mp4
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A reel_test && git commit -q -m "릴스 시험 영상" || true
+          git pull -q --rebase --autostash && git push -q
+          echo "VIDEO_URL=https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)/reel_test/reel.mp4" >> "$GITHUB_ENV"
+      - name: 인스타 릴스 처리 시험 (게시 안 함)
+        env:
+          VIDEO_URL: ${{ env.VIDEO_URL }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 post_reel.py --test

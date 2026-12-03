@@ -3,7 +3,7 @@ name: 주간 부동산 판례 카드 만들기
 # 매주 수·금 저녁 Claude(사장님 Claude 앱 예약 작업)가 대법원 판례속보에서 부동산 판례 1건을 골라 기승전결로 요약하고,
 # Chrome 으로 이 저장소 law_inbox/<게시일(다음 월·목) 날짜>.json 에 올립니다 (API 키·추가 요금 없음).
 # 파일이 올라오면 이 작업이 자동으로 카드 이미지를 만들어 cards/law/<날짜>.json·png 에 저장합니다 (미리보기 카톡 없음 – 12-03 사용자 요청).
-# 게시: 월·목 오전 11시쯤(예약 10:41, 빠지면 11:21 예비) 이 작업의 post_now 가 카톡·블로그·인스타·스레드에 한꺼번에 올립니다.
+# 인스타는 릴스(reel/make_reel.py → post_reel.py, 실패 시 이미지). 게시: 월·목 오전 11시쯤(예약 10:41, 빠지면 11:21 예비) 이 작업의 post_now 가 카톡·블로그·인스타·스레드에 한꺼번에 올립니다.
 # 한 번 올린 날은 cards/law/<날짜>.posted 표시가 생겨 예비 실행이 다시 올리지 않습니다 (수동 post_now 는 다시 올림).
 # 이번 주를 건너뛰려면: 이 화면 'Run workflow' → skip
 
@@ -104,6 +104,12 @@ jobs:
           ADSENSE_CLIENT: ${{ secrets.ADSENSE_CLIENT }}
           ADSENSE_SLOT: ${{ secrets.ADSENSE_SLOT }}
         run: python post_blogger_law.py law_now/law/summary.json
+      - name: 릴스 영상 만들기 (판례 카드 → 세로 영상 law_now/law/reel.mp4, 실패하면 이미지로 게시)
+        if: steps.p.outputs.go == 'true'
+        continue-on-error: true
+        run: |
+          pip install -q numpy pillow
+          python reel/make_reel.py "cards/law/${{ steps.p.outputs.day }}.json" law_now/law/reel.mp4 cards/law/used.json
       - name: 인스타·스레드 게시물 만들고 저장소에 올리기 (공개 주소용)
         if: steps.p.outputs.go == 'true'
         id: up
@@ -132,7 +138,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
-        run: python3 post_instagram.py
+        run: |
+          # 판례는 릴스로 올림 (영상이 없거나 릴스 게시가 실패하면 기존 이미지 게시로 대신)
+          if [ -f law_now/law/reel.mp4 ]; then python3 post_reel.py || python3 post_instagram.py; else python3 post_instagram.py; fi
       - name: 스레드
         if: steps.p.outputs.go == 'true'
         continue-on-error: true
