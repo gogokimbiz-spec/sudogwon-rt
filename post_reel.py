@@ -47,6 +47,8 @@ if FB:   # 페이스북 토큰이면 연결된 인스타 비즈니스 계정 ID 
 if TEST:
     url = os.environ.get('VIDEO_URL', '').strip(); cap = '[시험] 릴스 업로드 확인용 – 게시되지 않습니다'
     if not url: sys.exit('VIDEO_URL 이 필요합니다')
+elif os.environ.get('CAPTION_FILE'):   # 수동 게시: 캡션 파일과 영상 주소를 직접 지정 (2026-12-03)
+    cap = open(os.environ['CAPTION_FILE'], encoding='utf-8').read().strip(); url = os.environ['VIDEO_URL'].strip()
 else:
     P = json.load(urllib.request.urlopen(f'{SITE}insta/posts.json?t={int(time.time())}', timeout=30))
     law = [p for p in P.get('posts', []) if p.get('key') == 'law']
