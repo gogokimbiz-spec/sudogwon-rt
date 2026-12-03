@@ -150,7 +150,10 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
-        run: python3 post_threads.py
+        run: |
+          # 판례는 릴스 영상으로 올림 (영상이 없으면 기존 이미지)
+          [ -f law_now/law/reel.mp4 ] && export THREADS_VIDEO_URL="${SITE_URL}law/reel.mp4"
+          python3 post_threads.py
       - name: 올렸다는 표시 (예비 실행이 다시 안 올리게)
         if: steps.p.outputs.go == 'true'
         run: |
