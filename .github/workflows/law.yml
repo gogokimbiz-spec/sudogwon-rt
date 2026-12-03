@@ -108,6 +108,7 @@ jobs:
         if: steps.p.outputs.go == 'true'
         continue-on-error: true
         run: |
+          which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install -q numpy pillow
           python reel/make_reel.py "cards/law/${{ steps.p.outputs.day }}.json" law_now/law/reel.mp4 cards/law/used.json
       - name: 인스타·스레드 게시물 만들고 저장소에 올리기 (공개 주소용)
