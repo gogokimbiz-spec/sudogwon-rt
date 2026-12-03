@@ -2,11 +2,15 @@ name: 주간 부동산 판례 카드 만들기
 
 # 매주 수·금 저녁 Claude(사장님 Claude 앱 예약 작업)가 대법원 판례속보에서 부동산 판례 1건을 골라 기승전결로 요약하고,
 # Chrome 으로 이 저장소 law_inbox/<게시일(다음 월·목) 날짜>.json 에 올립니다 (API 키·추가 요금 없음).
-# 파일이 올라오면 이 작업이 자동으로: 카드 이미지 → cards/law/<날짜>.json·png 저장 → 카톡 미리보기
-# 게시일(월·목) 05:11 '매일 실거래 갱신'이 블로그·카톡에, 08시 인스타·스레드에 올립니다.
+# 파일이 올라오면 이 작업이 자동으로 카드 이미지를 만들어 cards/law/<날짜>.json·png 에 저장합니다 (미리보기 카톡 없음 – 12-03 사용자 요청).
+# 게시: 월·목 오전 11시쯤(예약 10:41, 빠지면 11:21 예비) 이 작업의 post_now 가 카톡·블로그·인스타·스레드에 한꺼번에 올립니다.
+# 한 번 올린 날은 cards/law/<날짜>.posted 표시가 생겨 예비 실행이 다시 올리지 않습니다 (수동 post_now 는 다시 올림).
 # 이번 주를 건너뛰려면: 이 화면 'Run workflow' → skip
 
 on:
+  schedule:
+    - cron: '41 1 * * 1,4'   # 월·목 10:41 KST – 판례 카드 게시 (GitHub 예약은 보통 조금 늦게 시작 → 11시쯤)
+    - cron: '21 2 * * 1,4'   # 월·목 11:21 KST 예비 (위 실행이 빠졌을 때만 – 이미 올렸으면 건너뜀)
   push:
     paths: ['law_inbox/*.json']
   workflow_dispatch:
@@ -26,7 +30,7 @@ concurrency:
 
 jobs:
   make:
-    if: inputs.action != 'post_now'
+    if: github.event_name != 'schedule' && inputs.action != 'post_now'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -64,19 +68,9 @@ jobs:
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A cards/law
           if ! git diff --cached --quiet; then git commit -q -m "판례 카드 ${{ steps.d.outputs.day }}"; git pull -q --rebase --autostash && git push -q; fi
-      - name: 카톡 미리보기
-        if: inputs.action != 'skip' && steps.d.outputs.file != ''
-        continue-on-error: true
-        env:
-          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
-          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
-          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
-          GH_TOKEN: ${{ secrets.GH_PAT }}
-        run: |
-          sleep 20; python3 kakao_send_law.py --preview "cards/law/${{ steps.d.outputs.day }}.json"
 
-  post_now:   # 수동 'post_now': 오늘 날짜(cards/law/<오늘>.json·png) 카드를 지금 바로 게시 (목요일 아침 자동 게시를 기다리지 않을 때)
-    if: inputs.action == 'post_now'
+  post_now:   # 월·목 11시쯤 자동 게시(예약) + 수동 'post_now': 오늘 날짜(cards/law/<오늘>.json·png) 카드를 카톡·블로그·인스타·스레드에
+    if: github.event_name == 'schedule' || inputs.action == 'post_now'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -87,7 +81,11 @@ jobs:
       - name: 오늘 카드 준비
         id: p
         run: |
-          D=$(TZ=Asia/Seoul date +%Y-%m-%d)
+          D=$(TZ=Asia/Seoul date +%Y-%m-%d); echo "day=$D" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "cards/law/$D.posted" ]; then echo "오늘($D) 판례 카드는 이미 올렸습니다"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -f "cards/law/$D.skip" ]; then echo "이번 회차는 건너뛰기로 했습니다 ($D)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ ! -f "law_inbox/$D.json" ] && [ ! -f "cards/law/$D.json" ]; then echo "::warning::오늘($D) 판례 카드가 없습니다 (수·금 저녁 준비 작업이 안 돌았을 수 있음)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
           if [ -f "law_inbox/$D.json" ]; then   # 지금 디자인으로 카드를 다시 그림 (워터마크·디자인 바꾼 뒤 다시 게시할 때)
             sudo mkdir -p /usr/share/fonts/noto-kr && sudo cp fonts/NotoSansCJKkr-*.otf /usr/share/fonts/noto-kr/
             pip install -q pillow && python law_make.py "law_inbox/$D.json"
@@ -96,6 +94,7 @@ jobs:
           rm -rf law_now && mkdir -p law_now/law && cp "cards/law/$D.png" law_now/law/card.png
           python -c "import json;d=json.load(open('cards/law/$D.json',encoding='utf-8'));d['made']='$D';json.dump(d,open('law_now/law/summary.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)"
       - name: 블로그 글
+        if: steps.p.outputs.go == 'true'
         continue-on-error: true
         env:
           BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
@@ -106,6 +105,7 @@ jobs:
           ADSENSE_SLOT: ${{ secrets.ADSENSE_SLOT }}
         run: python post_blogger_law.py law_now/law/summary.json
       - name: 인스타·스레드 게시물 만들고 저장소에 올리기 (공개 주소용)
+        if: steps.p.outputs.go == 'true'
         id: up
         run: |
           pip install -q pillow
@@ -115,6 +115,7 @@ jobs:
           git pull -q --rebase --autostash && git push -q
           echo "site=https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)/law_now/" >> "$GITHUB_OUTPUT"
       - name: 카톡
+        if: steps.p.outputs.go == 'true'
         continue-on-error: true
         env:
           SITE_URL: ${{ steps.up.outputs.site }}
@@ -124,6 +125,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: python3 kakao_send_law.py law_now/law/summary.json
       - name: 인스타그램
+        if: steps.p.outputs.go == 'true'
         continue-on-error: true
         env:
           SITE_URL: ${{ steps.up.outputs.site }}
@@ -132,6 +134,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: python3 post_instagram.py
       - name: 스레드
+        if: steps.p.outputs.go == 'true'
         continue-on-error: true
         env:
           SITE_URL: ${{ steps.up.outputs.site }}
@@ -139,3 +142,9 @@ jobs:
           THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: python3 post_threads.py
+      - name: 올렸다는 표시 (예비 실행이 다시 안 올리게)
+        if: steps.p.outputs.go == 'true'
+        run: |
+          D=${{ steps.p.outputs.day }}; date '+%F %T' > "cards/law/$D.posted"
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "cards/law/$D.posted" && git commit -q -m "판례 카드 게시 완료 $D" && git pull -q --rebase --autostash && git push -q || true
