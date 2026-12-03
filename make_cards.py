@@ -294,10 +294,10 @@ def summary_card(TRADES, NHS, TCNT, NHCNT, TITLE, outs):
 
 n_top, n_nh = summary_card(S.get('day_trades_60') or S.get('day_trades') or [], nh, S.get('trade_count') or 0, len(nh),
                            '수도권 아파트 실거래', ['single.png', '01.png'])   # 01 = 캐러셀 표지
-# ── 5개 권역 카드 (서울 · 인천 · 경기 북부 · 경기 남서부 · 경기 남동부) – build.py 의 summary['groups'] (2026-11-18)
+# ── 권역 카드 (2026-12-03부터 9권역: 서울 + 경기·인천 8묶음) – build.py 의 summary['groups']
 for gi, g in enumerate(S.get('groups') or [], 1):
     if not g.get('trades'): continue
     summary_card(g['trades'], g.get('new_highs') or [], g.get('trade_count') or 0, g.get('nh_count') or 0,
-                 f"{g['name']} 아파트 실거래", [f'region_{gi}.png'])
+                 (f"{g['name']} 아파트 실거래" if len(g['name']) <= 8 else f"{g['name']} 실거래"), [f'region_{gi}.png'])
     print(f"권역 카드 {gi}: {g['name']} → region_{gi}.png")
 print(f'한 장 요약 이미지 → single.png (실거래가격 {n_top} + 신고가 {n_nh}), 캐러셀 {total}장(01=요약) → {OUT}')

@@ -210,19 +210,29 @@ else:
     wcodes = list(dict.fromkeys(wcodes))
 watch = [{'region': names[c], 'pp_man': round(elig[c][0]), 'n': elig[c][1], 'chg': round(elig[c][2], 1)} for c in wcodes]
 period_start = datetime.date.fromordinal(period * watch_days)
-# 4개 권역 (2026-11-18 사용자 확정): 서울 · 경기 북부 · 인천·경기 남서부 · 경기 남동부 – 권역 카드(make_cards.py region_*.png)용
-G_NORTH = {'고양', '파주', '김포', '의정부', '양주', '동두천', '남양주', '구리', '포천', '연천', '가평'}
-G_SW = {'부천', '광명', '시흥', '안산', '안양', '군포', '의왕', '과천'}
-G_SE = {'성남', '하남', '광주', '용인', '이천', '안성', '여주', '양평', '화성', '오산', '평택', '수원'}   # 11-18 사용자: 화성·오산·평택은 남동부
-def group_of(region):           # 11-18 사용자 확정: 4개 권역, 인천은 경기 남서부와 묶음
-    p = region.split(' ')
+# 권역 카드(make_cards.py region_*.png)용 묶음
+# 9개 권역 (2026-12-03 사용자 확정): 서울 + 경기·인천 8묶음. 동두천·이천·안성·여주·양평·포천 등은 넣지 않음(수도권 요약 카드에는 그대로 포함)
+GROUPS9 = [('서울', None),
+           ('고양·파주·김포', {'고양', '파주', '김포'}),
+           ('인천·부천·광명', {'인천', '부천', '광명'}),
+           ('의정부·양주', {'의정부', '양주'}),
+           ('남양주·구리·하남', {'남양주', '구리', '하남'}),
+           ('시흥·안산', {'시흥', '안산'}),
+           ('과천·안양·의왕·군포', {'과천', '안양', '의왕', '군포'}),
+           ('성남·용인·광주·위례', {'성남', '용인', '광주'}),
+           ('수원·화성·오산·평택', {'수원', '화성', '오산', '평택'})]
+def group_of(t):
+    p = t['region'].split(' ')
     if p[0] == '서울': return '서울'
-    if p[0] == '인천': return '인천·경기 남서부'
-    c = p[0] if len(p) > 1 else p[0][:-1]          # '수원 영통구' → 수원, '의정부시' → 의정부, '광주시' → 광주
-    return '경기 북부' if c in G_NORTH else '인천·경기 남서부' if c in G_SW else '경기 남동부' if c in G_SE else None
+    c = p[0] if len(p) > 1 else p[0][:-1]          # '수원 영통구' → 수원, '의정부시' → 의정부, '광주시' → 광주, '인천 연수구' → 인천
+    if c == '하남' and (t.get('umd') in ('학암동', '위례동') or '위례' in t.get('apt', '')):
+        return '성남·용인·광주·위례'                  # 하남 위례(학암동)는 위례로 묶음. 성남 위례(창곡동)는 원래 성남
+    for name, cities in GROUPS9[1:]:
+        if c in cities: return name
+    return None
 groups = []
-for gname in ('서울', '경기 북부', '인천·경기 남서부', '경기 남동부'):
-    gt = [t for t in day_list if group_of(t['region']) == gname]
+for gname, _ in GROUPS9:
+    gt = [t for t in day_list if group_of(t) == gname]
     gn = [t for t in gt if t.get('new_high')]
     groups.append({'name': gname, 'trade_count': len(gt), 'nh_count': len(gn), 'trades': gt[:60], 'new_highs': gn[:60]})
 summary = {'asof': asof, 'basis': basis, 'high_text': high_text, 'day': day, 'day_from': dfrom.isoformat(), 'label': label, 'label_full': f'{dfrom.year}년 {label}', 'trade_count': len(dayT), 'jeonse_count': len(dayJ), 'by_sido': by_sido,

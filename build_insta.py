@@ -54,15 +54,15 @@ if S:
                              images=imgs('cards', car), alt=imgs('cards', ['single.png']),
                              caption=trim_tags(cap, 7, '아파트')))
 
-# ── 1-1. 권역별 실거래 카드 4장 (서울·경기 북부·인천·경기 남서부·경기 남동부, 실거래 캐러셀과 별도 게시물 – 2026-11-18)
+# ── 1-1. 권역별 실거래 카드 (12-03부터 9권역, 거래 0건 권역은 카드 없음 · 실거래 캐러셀과 별도 게시물 – 2026-11-18)
 if S:
-    rg = imgs('cards', [f'region_{i}.png' for i in range(1, 5)])
+    rg = imgs('cards', [f'region_{i}.png' for i in range(1, 10)])
     if rg:
         def _m(v):
             v = int(round(v)); e, m = divmod(v, 10000)
             return (f'{e}억 {m:,}만' if m else f'{e}억') if e else f'{m:,}만'
         LBg = S.get('label') or S['day']
-        rcap = [f"🗺 {LBg} 권역별 아파트 실거래 | 서울·경기 북부·인천·경기 남서부·경기 남동부", '']
+        rcap = [f"🗺 {LBg} 권역별 아파트 실거래 | 서울 · 경기·인천 {len(rg) - (1 if any(g['name'] == '서울' and g.get('trades') for g in S.get('groups') or []) else 0)}개 생활권", '']
         for g in S.get('groups') or []:
             if not g.get('trades'): continue
             t0 = g['trades'][0]
