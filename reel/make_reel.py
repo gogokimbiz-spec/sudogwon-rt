@@ -47,13 +47,15 @@ EP = card.get('no') or len(cases)
 # ---------- 장면 힌트 ----------
 S = card.get('scene') or {}
 BGN = {'court': 0, 'apt': 1, 'aptbldg': 2, 'park': 3, 'empty': 4, 'dev': 5, 'farm': 6, 'lot': 7, 'road': 8,
-       'shop': 9, 'site': 10, 'office': 11, 'aptdoor': 12}
+       'shop': 9, 'site': 10, 'office': 11, 'aptdoor': 12,
+       'villa': 13, 'bank': 14, 'oldtown': 15, 'house': 16}   # 12-04 추가: 빌라골목·은행창구·재개발구역·단독주택
 BG_MAIN = BGN.get(S.get('bg'), 3)
 BG_TITLE = BGN.get(S.get('title_bg'), 8)   # 첫 화면 배경 (기본: 도로)
 BG_TIP = BGN.get(S.get('tip_bg'), 3)       # TIP 화면 배경 (기본: 공원)
 LEFT, RIGHT = S.get('left', 'coin'), S.get('right', 'tax')
 WIN = S.get('winner') if S.get('winner') in ('left', 'right') else None
-NAME = {'coin': '소유자', 'tax': '과세관청', 'landlord': '집주인', 'tenant': '세입자', 'realtor': '공인중개사'}
+NAME = {'coin': '소유자', 'tax': '과세관청', 'landlord': '집주인', 'tenant': '세입자', 'realtor': '공인중개사',
+        'bank': '은행', 'union': '조합', 'builder': '건설사', 'neighbor': '이웃'}   # 12-04 추가 4명
 NAME.update(S.get('names') or {})
 POSE = {  # 역할별 자세 (파일 이름)
     'coin': dict(neutral='explain', doc='paper', win='cheer', lose='cry', shock='shock', think='ponder', argue='explain'),
@@ -62,7 +64,10 @@ POSE = {  # 역할별 자세 (파일 이름)
     'tenant': dict(neutral='n0', doc='n4', win='n1', lose='n2', shock='n3', think='n4', argue='n3'),
     'realtor': dict(neutral='r0', doc='r1', win='r0', lose='r4', shock='r4', think='r2', argue='r1'),
 }
-HGT = {'coin': 330, 'tax': 440, 'landlord': 440, 'tenant': 440, 'realtor': 440}
+for _r, _p in (('bank', 'b'), ('union', 'u'), ('builder', 'c'), ('neighbor', 'e')):   # 0기본 1서류 2이김 3짐 4놀람 5반박
+    POSE[_r] = dict(neutral=_p + '0', doc=_p + '1', win=_p + '2', lose=_p + '3', shock=_p + '4', think=_p + '1', argue=_p + '5')
+HGT = {'coin': 330, 'tax': 440, 'landlord': 440, 'tenant': 440, 'realtor': 440, 'bank': 440, 'union': 440, 'builder': 440, 'neighbor': 440}
+PROPS = ('gavel', 'contract', 'blueprint', 'seizure', 'calc', 'crackhouse')   # scene.prop → reel/spr/x_<이름>.png (기 화면)
 for r in (LEFT, RIGHT):
     if r not in POSE: sys.exit(f'알 수 없는 역할: {r}')
 
@@ -130,7 +135,9 @@ def scene(kind, tl, t):
             nm = 'w%d' % (int(t * 10) % 6); im = spr(nm); blit(hi, nm, cx, int(im.height * 400 / 540), -abs(int(math.sin(t * 10) * 4)), head(nm))
         else: blit(hi, 'wave', cx, 400, bob)
     elif kind == 'gi':
-        blit(hi, 'paper', 400, 400, bob)
+        if S.get('prop') in PROPS:
+            blit(hi, 'paper', 330, 400, bob); blit(hi, 'x_' + S['prop'], 780, 250, -bob)
+        else: blit(hi, 'paper', 400, 400, bob)
     elif kind == 'seung':
         role_blit(hi, LEFT, 'shock', sl(-150, 250), bob, 1.0 if LEFT != 'coin' else 1.03)
         role_blit(hi, RIGHT, 'doc', sl(1250, 800), bob, 1.0 if RIGHT != 'coin' else 1.0)
