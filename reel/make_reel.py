@@ -14,7 +14,7 @@
 - 음악·효과음은 코드로 합성(저작권 없음). ffmpeg 필요.
 - 목소리 설명(12-04): 환경변수 GOOGLE_TTS_KEY 가 있으면 Google Cloud Text-to-Speech 로 제목·기·승·전·결·TIP 을 읽어 넣음.
     목소리 GOOGLE_TTS_VOICE (기본 ko-KR-Neural2-C 남자), 빠르기 GOOGLE_TTS_RATE (기본 1.1).
-    장면마다 말이 끝날 때까지 화면을 늘려서(영상 약 30초) 말이 잘리지 않게 하고, 말하는 동안 음악 소리를 줄임.
+    장면마다 말이 끝날 때까지 화면을 늘려서(영상 약 30초) 말이 잘리지 않게 하고, 배경음악은 끝까지 작게 깔고 목소리는 크게.
     키가 없거나 실패하면 예전처럼 음악만 (20.5초).
 """
 import json, sys, os, re, math, random, wave, subprocess
@@ -231,15 +231,15 @@ def make_audio(path):
     if WIN: addsfx(T[4] + 0.9, [1047, 1319, 1568, 2093], 0.7, 'bell', 0.35)
     addsfx(T[5] + 0.05, [1568, 2093], 0.7, 'bell', 0.3)
     m = m / np.abs(m).max() * 0.6
-    if NARR:   # 말하는 동안 음악을 0.3 배로 줄이고(부드럽게) 목소리를 얹음
-        duck = np.ones(n); v = np.zeros(n)
+    if NARR:   # 12-04 사용자: 배경음악은 처음부터 끝까지 작게 이어지고, 목소리는 크게
+        v = np.zeros(n)
         for t0, a in NARR:
             i = int(t0 * sr); L = min(len(a), n - i)
-            if L <= 0: continue
-            v[i:i + L] += a[:L]; duck[max(0, i - int(0.15 * sr)):i + L + int(0.2 * sr)] = 0.3
-        k = int(0.12 * sr); duck = np.convolve(duck, np.ones(k) / k, mode='same')
-        v = v / (np.abs(v).max() or 1) * 0.9
-        m = m * duck * 0.55 + v; m = m / np.abs(m).max() * 0.92
+            if L > 0: v[i:i + L] += a[:L]
+        v = v / (np.abs(v).max() or 1)
+        v = np.sign(v) * np.abs(v) ** 0.75          # 작은 소리를 끌어올려 목소리가 더 또렷하고 크게 들리게
+        m = m / (np.abs(m).max() or 1) * 0.2 + v * 0.95   # 음악은 늘 20% 크기로 잔잔하게
+        m = np.clip(m, -0.99, 0.99)
     with wave.open(path, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((m * 32767).astype(np.int16).tobytes())
 
