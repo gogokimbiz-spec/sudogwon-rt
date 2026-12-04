@@ -1,0 +1,86 @@
+{
+ "key": "2026-11-30_policy",
+ "day": "2026-12-04",
+ "week_start": "2026-11-30",
+ "label": "12월 1주차",
+ "range": "11.30~12.4",
+ "total": 6,
+ "rows": [
+  {
+   "id": "95092680",
+   "title": "‘집값 띄우기’ 등 허위거래 막는다 미등기 아파트 1,518건 전수 조사",
+   "date": "2026-12-02",
+   "dept": "부동산소비자보호기획단",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092680",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261203%28%EC%A1%B0%EA%B0%84%29+%EB%AF%B8%EB%93%B1%EA%B8%B0+%EC%95%84%ED%8C%8C%ED%8A%B8+1518%EA%B1%B4+%EC%A0%84%EC%88%98+%EC%A1%B0%EC%82%AC%28%EB%B6%80%EB%8F%99%EC%82%B0%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EA%B8%B0%ED%9A%8D%EB%8B%A8%29.pdf",
+   "tags": [
+    "규제·금융"
+   ],
+   "section": "주택토지",
+   "short": "‘집값 띄우기’ 등 허위거래 막는다 미등기 아파트 1,518건 전수 조사",
+   "summary": [
+    "2023년부터 2026년 상반기까지 전국 아파트 거래 161만 여건 분석",
+    "등기·해제신고 의무 이행 여부 조사, 위법사항 확인 시 엄정 조치"
+   ],
+   "tag": "규제·금융"
+  },
+  {
+   "id": "95092664",
+   "title": "“즉시입주·관리비 0원”이라더니… 청년 주거밀집지 허위·과장 부동산 광고 227건 적발",
+   "date": "2026-11-30",
+   "dept": "부동산소비자보호기획단",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092664",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261201%28%EC%A1%B0%EA%B0%84%29_%E2%80%9C%EC%A6%89%EC%8B%9C%EC%9E%85%EC%A3%BC%C2%B7%EA%B4%80%EB%A6%AC%EB%B9%84_0%EC%9B%90%E2%80%9D%EC%9D%B4%EB%9D%BC%EB%8D%94%EB%8B%88%E2%80%A6%EC%B2%AD%EB%85%84_%EC%A3%BC%EA%B1%B0%EB%B0%80%EC%A7%91%EC%A7%80_%ED%97%88%EC%9C%84%C2%B7%EA%B3%BC%EC%9E%A5_%EB%B6%80%EB%8F%99%EC%82%B0_%EA%B4%91%EA%B3%A0_227%EA%B1%B4_%EC%A0%81%EB%B0%9C%28%EB%B6%80%EB%8F%99%EC%82%B0%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EA%B8%B0%ED%9A%8D%EB%8B%A8%29.pdf",
+   "tags": [
+    "공급",
+    "규제·금융"
+   ],
+   "section": "주택토지",
+   "short": "즉시입주·관리비 0원이라더니 · 청년 주거밀집지 허위·과장 부동산 광고 227건 적발",
+   "summary": [
+    "대학가·업무시설 밀집지역 부동산 온라인 광고 1,428건 집중 점검",
+    "입주가능일 허위표시, 관리비·위반건축물 정보누락 등…플랫폼 및 지방정부 조치 요구"
+   ],
+   "tag": "공급"
+  }
+ ],
+ "others": [
+  {
+   "id": "95092673",
+   "title": "은퇴 후에도 안심하고 건강한 삶을 누릴 수 있도록… 「은퇴자마을법」 하위법령 제정안 입법예고",
+   "date": "2026-12-01",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092673",
+   "tags": [
+    "규제·금융",
+    "법령·제도"
+   ]
+  },
+  {
+   "id": "95092666",
+   "title": "‘26.6월말 기준 외국인 주택·토지 보유통계",
+   "date": "2026-11-30",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092666",
+   "tags": [
+    "통계·동향"
+   ]
+  },
+  {
+   "id": "95092678",
+   "title": "12월 17일부터 1년 6개월간소규모 주거용건축물 양성화 시행",
+   "date": "2026-12-01",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092678",
+   "tags": [
+    "법령·제도"
+   ]
+  },
+  {
+   "id": "95092655",
+   "title": "‘26년 10월 주택통계",
+   "date": "2026-11-30",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092655",
+   "tags": [
+    "통계·동향"
+   ]
+  }
+ ]
+}
