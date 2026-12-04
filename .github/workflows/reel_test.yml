@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: 영상 만들기
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}     # 목소리 설명 (없으면 음악만)
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE }}
         run: |
           which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install -q numpy pillow
