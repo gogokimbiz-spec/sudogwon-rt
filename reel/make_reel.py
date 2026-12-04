@@ -12,6 +12,10 @@
     hl: 강조할 짧은 단어 목록 (없으면 blog.keywords 단어)
 - 에셋: reel/spr/*.png (캐릭터·소품), reel/bg/*.jpg (배경), fonts/NotoSansCJKkr-*.otf
 - 음악·효과음은 코드로 합성(저작권 없음). ffmpeg 필요.
+- 목소리 설명(12-04): 환경변수 GOOGLE_TTS_KEY 가 있으면 Google Cloud Text-to-Speech 로 제목·기·승·전·결·TIP 을 읽어 넣음.
+    목소리 GOOGLE_TTS_VOICE (기본 ko-KR-Neural2-C 남자), 빠르기 GOOGLE_TTS_RATE (기본 1.1).
+    장면마다 말이 끝날 때까지 화면을 늘려서(영상 약 30초) 말이 잘리지 않게 하고, 말하는 동안 음악 소리를 줄임.
+    키가 없거나 실패하면 예전처럼 음악만 (20.5초).
 """
 import json, sys, os, re, math, random, wave, subprocess
 import numpy as np
@@ -227,8 +231,49 @@ def make_audio(path):
     if WIN: addsfx(T[4] + 0.9, [1047, 1319, 1568, 2093], 0.7, 'bell', 0.35)
     addsfx(T[5] + 0.05, [1568, 2093], 0.7, 'bell', 0.3)
     m = m / np.abs(m).max() * 0.6
+    if NARR:   # 말하는 동안 음악을 0.3 배로 줄이고(부드럽게) 목소리를 얹음
+        duck = np.ones(n); v = np.zeros(n)
+        for t0, a in NARR:
+            i = int(t0 * sr); L = min(len(a), n - i)
+            if L <= 0: continue
+            v[i:i + L] += a[:L]; duck[max(0, i - int(0.15 * sr)):i + L + int(0.2 * sr)] = 0.3
+        k = int(0.12 * sr); duck = np.convolve(duck, np.ones(k) / k, mode='same')
+        v = v / (np.abs(v).max() or 1) * 0.9
+        m = m * duck * 0.55 + v; m = m / np.abs(m).max() * 0.92
     with wave.open(path, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((m * 32767).astype(np.int16).tobytes())
+
+# ---------- 목소리 설명 (Google TTS, 12-04) ----------
+NARR = []   # (시작 초, 소리 배열)
+def tts(text):
+    import base64, urllib.request
+    body = {'input': {'text': text},
+            'voice': {'languageCode': 'ko-KR', 'name': os.environ.get('GOOGLE_TTS_VOICE') or 'ko-KR-Neural2-C'},
+            'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 44100, 'speakingRate': float(os.environ.get('GOOGLE_TTS_RATE') or 1.1)}}
+    req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + os.environ['GOOGLE_TTS_KEY'],
+                                 data=json.dumps(body).encode(), headers={'Content-Type': 'application/json; charset=utf-8'})
+    raw = base64.b64decode(json.load(urllib.request.urlopen(req, timeout=60))['audioContent'])
+    a = np.frombuffer(raw[44:], dtype=np.int16).astype(np.float64) / 32768   # WAV 머리(44바이트) 빼고
+    return a
+
+def say(t):   # 읽기 좋게 기호 정리
+    t = str(t or '').replace('\n', ' ').replace('·', ', ').replace('→', ', ').replace('…', ', ')
+    return re.sub(r'\s+', ' ', t).strip()
+
+if os.environ.get('GOOGLE_TTS_KEY') and os.environ.get('NARRATION', '1') != '0':
+    try:
+        lines = [say(card['title'])] + [say(x[1]) for x in st[:4]] + ['팁. ' + say(card.get('tip'))]
+        voices = [tts(x) for x in lines]
+        base = [T[k + 1] - T[k] for k in range(6)]; LEAD, TAIL = 0.25, 0.55
+        seg = [max(b, LEAD + len(v) / 44100 + TAIL) for b, v in zip(base, voices)]
+        T = [0]
+        for x in seg: T.append(round(T[-1] + x, 2))
+        DUR = T[-1] + 1.0   # 끝에 1초 여유
+        NARR = [(T[k] + LEAD, voices[k]) for k in range(6)]
+        print('목소리 설명 넣음:', os.environ.get('GOOGLE_TTS_VOICE') or 'ko-KR-Neural2-C', '· 영상 %.1f초' % DUR)
+    except Exception as e:
+        print('::warning::목소리 설명 실패 – 음악만 넣습니다:', str(e)[:300])
+        NARR = []
 
 wav = OUT + '.wav'; make_audio(wav)
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
