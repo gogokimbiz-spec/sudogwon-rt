@@ -4,6 +4,9 @@ case.json: date('2026. 9. 10.'), title('…\n…' 2줄), story([['기','…'],['
 글이 길면 글씨를 조금씩 줄여서 넣습니다.
 """
 import json, os, sys
+try:   # 12-04 사용자: 문장 끝을 '~했습니다'체로
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from polite_ko import polite, polite_tip
+except Exception: polite = polite_tip = None
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1350
@@ -112,6 +115,8 @@ def draw(c, out, ts=56, bs=30):
 
 
 def make(c, out):
+    if polite:
+        c = dict(c); c['story'] = [[k, polite(x)] for k, x in c['story']]; c['tip'] = polite_tip(c.get('tip', ''))
     for ts, bs in ((56, 40), (54, 38), (52, 36), (50, 34), (48, 32), (46, 30), (44, 28), (42, 26), (40, 25)):
         im, y = draw(c, out, ts, bs)
         if y <= 1080: break
