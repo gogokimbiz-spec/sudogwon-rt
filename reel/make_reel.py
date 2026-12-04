@@ -23,6 +23,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 card = json.load(open(sys.argv[1], encoding='utf-8-sig')); OUT = sys.argv[2]
+try:   # 12-04 사용자: 문장 끝을 '~했습니다'체로 (글씨·목소리 모두)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from polite_ko import polite, polite_tip
+    card['story'] = [[k, polite(x)] for k, x in card['story']]; card['tip'] = polite_tip(card.get('tip', ''))
+except Exception as e: print('::warning::존댓말 변환 건너뜀:', e)
 USED = sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, 'cards/law/used.json')
 W, H, FPS, DUR = 1080, 1920, 30, 20.5
 T = [0, 2.8, 5.8, 8.8, 11.8, 16.2, 20.5]; KINDS = ['title', 'gi', 'seung', 'jeon', 'gyeol', 'tip']
@@ -236,20 +240,22 @@ def make_audio(path):
         for t0, a in NARR:
             i = int(t0 * sr); L = min(len(a), n - i)
             if L > 0: v[i:i + L] += a[:L]
-        v = v / (np.abs(v).max() or 1)
-        v = np.sign(v) * np.abs(v) ** 0.75          # 작은 소리를 끌어올려 목소리가 더 또렷하고 크게 들리게
-        m = m / (np.abs(m).max() or 1) * 0.2 + v * 0.95   # 음악은 늘 20% 크기로 잔잔하게
+        v = v / (np.abs(v).max() or 1) * 0.6        # 12-04 사용자: 목소리가 너무 커서 낮춤 (억지 증폭 없앰)
+        m = m / (np.abs(m).max() or 1) * 0.14 + v    # 음악은 늘 14% 크기로 잔잔하게
         m = np.clip(m, -0.99, 0.99)
     with wave.open(path, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((m * 32767).astype(np.int16).tobytes())
 
 # ---------- 목소리 설명 (Google TTS, 12-04) ----------
 NARR = []   # (시작 초, 소리 배열)
+# 12-04 사용자: 더 자연스러운 목소리 → Chirp 3 HD 남자(Charon). 예전 Neural2-C 는 기계 느낌
+VOICE = os.environ.get('GOOGLE_TTS_VOICE') or 'ko-KR-Chirp3-HD-Charon'
 def tts(text):
     import base64, urllib.request
     body = {'input': {'text': text},
-            'voice': {'languageCode': 'ko-KR', 'name': os.environ.get('GOOGLE_TTS_VOICE') or 'ko-KR-Neural2-C'},
-            'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 44100, 'speakingRate': float(os.environ.get('GOOGLE_TTS_RATE') or 1.1)}}
+            'voice': {'languageCode': 'ko-KR', 'name': VOICE},
+            'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 44100}}
+    if os.environ.get('GOOGLE_TTS_RATE'): body['audioConfig']['speakingRate'] = float(os.environ['GOOGLE_TTS_RATE'])
     req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize?key=' + os.environ['GOOGLE_TTS_KEY'],
                                  data=json.dumps(body).encode(), headers={'Content-Type': 'application/json; charset=utf-8'})
     raw = base64.b64decode(json.load(urllib.request.urlopen(req, timeout=60))['audioContent'])
@@ -257,7 +263,7 @@ def tts(text):
     return a
 
 def say(t):   # 읽기 좋게 기호 정리
-    t = str(t or '').replace('\n', ' ').replace('·', ', ').replace('→', ', ').replace('…', ', ')
+    t = re.sub(r'\([^)]*\)', '', str(t or '')).replace('\n', ' ').replace('·', ', ').replace('→', ', ').replace('…', ', ')
     return re.sub(r'\s+', ' ', t).strip()
 
 if os.environ.get('GOOGLE_TTS_KEY') and os.environ.get('NARRATION', '1') != '0':
@@ -270,7 +276,7 @@ if os.environ.get('GOOGLE_TTS_KEY') and os.environ.get('NARRATION', '1') != '0':
         for x in seg: T.append(round(T[-1] + x, 2))
         DUR = T[-1] + 1.0   # 끝에 1초 여유
         NARR = [(T[k] + LEAD, voices[k]) for k in range(6)]
-        print('목소리 설명 넣음:', os.environ.get('GOOGLE_TTS_VOICE') or 'ko-KR-Neural2-C', '· 영상 %.1f초' % DUR)
+        print('목소리 설명 넣음:', VOICE, '· 영상 %.1f초' % DUR)
     except Exception as e:
         print('::warning::목소리 설명 실패 – 음악만 넣습니다:', str(e)[:300])
         NARR = []
