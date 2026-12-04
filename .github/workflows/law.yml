@@ -107,6 +107,9 @@ jobs:
       - name: 릴스 영상 만들기 (판례 카드 → 세로 영상 law_now/law/reel.mp4, 실패하면 이미지로 게시)
         if: steps.p.outputs.go == 'true'
         continue-on-error: true
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}     # 목소리 설명 (없으면 음악만)
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE }}
         run: |
           which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install -q numpy pillow
