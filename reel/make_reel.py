@@ -105,14 +105,14 @@ def head(n):
     return HEAD[n]
 ease = lambda x: 1 - (1 - min(max(x, 0), 1)) ** 3
 
-def blit(hi, name, cx, th, dy=0, anch=0.5, feet=812):
-    im = spr(name); w = int(im.width * th / im.height); sp = im.resize((w, th), Image.LANCZOS)
+def blit(hi, name, cx, th, dy=0, anch=0.5, feet=812, flip=False):
+    im = spr(name); w = int(im.width * th / im.height); sp = im.resize((w, th), Image.LANCZOS); sp = sp.transpose(Image.FLIP_LEFT_RIGHT) if flip else sp
     sh = Image.new('RGBA', hi.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).ellipse((cx - w * 0.3 + (0.5 - anch) * w, feet - 10, cx + w * 0.3 + (0.5 - anch) * w, feet + 14), fill=(40, 60, 40, 90))
     hi.paste(sh, (0, 0), sh); hi.paste(sp, (int(cx - anch * w), int(feet - th + dy)), sp)
 
 def role_blit(hi, role, mood, cx, bob, scale=1.0):
-    nm = POSE[role][mood]; blit(hi, nm, cx, int(HGT[role] * scale), bob)
+    nm = POSE[role][mood]; blit(hi, nm, cx, int(HGT[role] * scale), bob, flip=(role == 'tax' and role == RIGHT and LEFT != RIGHT))
 
 def wrap(d, t, f, mw):
     L, c = [], ''
