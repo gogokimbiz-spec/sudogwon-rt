@@ -52,7 +52,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:   # 07:41 예비 실행일 때만: 오늘(한국 날짜) 이미 성공했거나 돌고 있는 실행이 있으면 이 실행을 취소
+  check:   # 예약 실행(05:11·07:41)일 때: 오늘(한국 날짜) 이미 성공했거나 돌고 있는 실행이 있으면 이 실행을 취소
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -62,7 +62,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "41 22 * * *" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ]; then   # 2026-12-08: 새벽·예비 예약 모두 – GitHub 예약이 몇 시간 늦게 와도 오늘 이미 돈 날은 중복 실행 안 함
             SINCE=$(date -u -d "$(TZ=Asia/Seoul date +%Y-%m-%d) 00:00 +0900" +%Y-%m-%dT%H:%M:%SZ)
             N=$(gh api "repos/${{ github.repository }}/actions/workflows/daily.yml/runs?per_page=50&created=%3E%3D${SINCE}" \
                 --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.conclusion == "success" or .status == "in_progress" or .status == "queued" or .status == "waiting")] | length')
