@@ -54,6 +54,23 @@ BG_TITLE = BGN.get(S.get('title_bg'), 8)   # 첫 화면 배경 (기본: 도로)
 BG_TIP = BGN.get(S.get('tip_bg'), 3)       # TIP 화면 배경 (기본: 공원)
 LEFT, RIGHT = S.get('left', 'coin'), S.get('right', 'tax')
 WIN = S.get('winner') if S.get('winner') in ('left', 'right') else None
+# 12-07 사용자: scene 이 빠지면 결 장면에서 누가 이겼는지 안 보임 → 글에서 짐작해서 채움
+_ALL = ' '.join(str(x[1]) for x in card.get('story', [])); _JEON = ' '.join(str(x[1]) for x in card.get('story', [])[2:3]); _RES = str(card.get('result') or '') + ' ' + ' '.join(str(x[1]) for x in card.get('story', [])[3:4])
+if not S.get('left') and not S.get('right'):
+    for kw, l, r in (('세입자|임차인|전세|보증금', 'tenant', 'landlord'), ('근저당|경매|대출|채권자|은행', 'coin', 'bank'), ('조합', 'coin', 'union'),
+                     ('건설사|시행사|분양|하자', 'coin', 'builder'), ('이웃|층간|일조', 'coin', 'neighbor'), ('중개', 'coin', 'realtor')):
+        if re.search(kw, _ALL): LEFT, RIGHT = l, r; break
+if not S.get('bg'):
+    for kw, b in (('빌라|다세대|다가구', 'villa'), ('근저당|대출|은행', 'bank'), ('재개발|재건축|정비|조합', 'oldtown'), ('단독주택|상속|증여', 'house'),
+                  ('땅|토지|필지|농지|임야', 'farm'), ('상가', 'shop'), ('아파트|분양', 'aptbldg')):
+        if re.search(kw, _ALL): BG_MAIN = BGN[b]; break
+if WIN is None:
+    lower_right = re.search(r'과세 (인정|정당)|처분 (적법|정당)|(집주인|과세관청|세무서|은행|조합|건설사|시행사|임대인|임대사업자)\S* (편|손|승소)|청구 기각|신청권 부정|원고 패소', _JEON)
+    lower_left = re.search(r'(세입자|임차인|소유자|납세자|원고)\S* (편|손|승소)|처분 취소|청구 (인정|인용)|배상 인정|원고 승소', _JEON)
+    if re.search('뒤집', _JEON): lower_left, lower_right = lower_right, lower_left   # '1심은 ~편, 2심에서 뒤집힘'
+    if '파기' in _RES: WIN = 'right' if (lower_left and not lower_right) else 'left'
+    elif '기각' in _RES: WIN = 'left' if (lower_left and not lower_right) else 'right'
+    print('승패 짐작(scene.winner 없음):', WIN, LEFT, RIGHT)
 NAME = {'coin': '소유자', 'tax': '과세관청', 'landlord': '집주인', 'tenant': '세입자', 'realtor': '공인중개사',
         'bank': '은행', 'union': '조합', 'builder': '건설사', 'neighbor': '이웃'}   # 12-04 추가 4명
 NAME.update(S.get('names') or {})
