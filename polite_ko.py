@@ -27,8 +27,25 @@ def polite(text):
         if not p: continue
         # 'A 들임 → B' 처럼 화살표 앞 '~음/함/됨/임'도 바꿈
         p = re.sub(r'(\S*(?:음|함|됨|임|힘))(\s*→)', lambda m: polite_one(m.group(1)).rstrip('.') + m.group(2), p)
-        out.append(polite_one(p))
+        p = re.sub('^' + COURTS + r'\s*[:：]\s*(?!["“])', lambda m: m.group(1) + ('은' if (ord(m.group(1)[-1]) - 0xAC00) % 28 else '는') + ' ', p)
+        q = quote_one(p)
+        out.append(q if q else polite_one(p))
     return ' '.join(out)
+
+# 12-07 사용자: '대법원 "…따져야" 파기환송' → '대법원은 "…따져야"한다며 파기환송 했습니다.'
+COURTS = r'(대법원|원심|하급심|1심|2심|항소심|법원|과세관청|세무서|집주인|세입자|임차인|임대인|소유자|조합|은행)'
+def quote_one(p):
+    m = re.match(COURTS + r'(은|는|이|가)?\s*[:：]?\s*["“]([^"”]+)["”]\s*(.*)$', p.strip())
+    if not m: return None
+    who, q, tail = m.group(1), m.group(3).strip(), m.group(4).strip().rstrip('.').strip()
+    who += '은' if (ord(who[-1]) - 0xAC00) % 28 else '는'
+    if re.search(r'(야|해야|어야|아야)$', q): say = '한다며'
+    elif (ord(q[-1]) - 0xAC00) % 28 and '가' <= q[-1] <= '힣': say = '이라며'
+    else: say = '라며'
+    if not tail: return f'{who} "{q}"{say[:-1]}고 판단했습니다.'
+    if re.search(r'(습니다|니다)$', tail): return f'{who} "{q}"{say} {tail}.'
+    if tail.endswith(NOUN_DID): return f'{who} "{q}"{say} {tail} 했습니다.'
+    return f'{who} "{q}"{say} ' + polite_one(tail)
 
 def polite_tip(t):
     t = str(t or '').strip().rstrip('.')
