@@ -112,7 +112,7 @@ def blit(hi, name, cx, th, dy=0, anch=0.5, feet=812, flip=False):
     hi.paste(sh, (0, 0), sh); hi.paste(sp, (int(cx - anch * w), int(feet - th + dy)), sp)
 
 def role_blit(hi, role, mood, cx, bob, scale=1.0):
-    nm = POSE[role][mood]; blit(hi, nm, cx, int(HGT[role] * scale), bob, flip=(role == 'tax' and role == RIGHT and LEFT != RIGHT))
+    nm = POSE[role][mood]; blit(hi, nm, cx, int(HGT[role] * scale), bob, flip=(role == 'tax' and role == RIGHT and LEFT != RIGHT and nm != 't2'))
 
 def wrap(d, t, f, mw):
     L, c = [], ''
