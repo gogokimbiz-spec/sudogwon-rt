@@ -105,6 +105,8 @@ def area(q): return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(q, q
 
 
 VIS = set()
+LBL_FORCE = {'팔달': 12, '영통': 14}
+LBL_NUDGE = {'팔달': (-2, 3), '영통': (2, 12)}
 
 
 def draw_map3(im, box, key):
@@ -134,10 +136,12 @@ def draw_map3(im, box, key):
         if len(best) < 3: continue
         a = area(best)
         if a > 200: VIS.add(c)
-        if a < 1400: continue
-        cx, cy = centroid(best); t = r['short']; col = color(r[key])
+        t = r['short']
+        if a < 1400 and t not in LBL_FORCE: continue
+        cx, cy = centroid(best); col = color(r[key])
         f = F(19 if len(t) <= 2 else 15, 'Black') if (a > 3500 or r['toheo']) else F(14, 'Black')
-        dx, dy = NUDGE.get(t, (0, 0)) if r['toheo'] else (0, 0)
+        if t in LBL_FORCE: f = F(LBL_FORCE[t], 'Black')   # 12-09 사용자: 권선·영통 사이에 팔달도 작게, 영통 글씨 줄이기
+        dx, dy = LBL_NUDGE.get(t) or ((NUDGE.get(t, (0, 0)) if r['toheo'] else (0, 0)))
         tw = d.textlength(t, font=f); tx = min(max(cx + dx * 0.9 - tw / 2, 2), bw - tw - 2); ty = min(max(cy + dy * 0.9 - 11, 2), bh - 24)
         d.text((tx, ty), t, font=f, fill=on(col))
     im.paste(layer, (box[0], box[1]))
