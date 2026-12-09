@@ -116,6 +116,7 @@ def draw_map3(im, box, key):
         g = f['geometry']; polys[f['properties']['c']] = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
     pts = [p for c in val if val[c]['toheo'] for pl in polys.get(c, []) for p in pl[0]]
     x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts); y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    sh = (x1 - x0) * float(os.environ.get('RENT_SHIFT') or 0.22); x0, x1 = x0 - sh, x1 - sh   # 12-09 사용자: 지도를 오른쪽으로 밀어 인천·시흥·안산이 보이게 (동쪽 남양주·하남·광주·처인은 반쯤 잘림)
     kx = math.cos(math.radians((y0 + y1) / 2)); bw, bh = box[2] - box[0], box[3] - box[1]; pad = 6
     s_ = min((bw - 2 * pad) / ((x1 - x0) * kx), (bh - 2 * pad) / (y1 - y0))
     ox = (bw - (x1 - x0) * kx * s_) / 2; oy = (bh - (y1 - y0) * s_) / 2
