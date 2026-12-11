@@ -1,0 +1,68 @@
+{
+ "key": "2026-12-07_policy",
+ "day": "2026-12-11",
+ "week_start": "2026-12-07",
+ "label": "12월 2주차",
+ "range": "12.7~12.11",
+ "total": 4,
+ "rows": [
+  {
+   "id": "95092725",
+   "title": "주거복지사, 공인중개사도 이웃 지키는 복지 안전망 역할 수행한다",
+   "date": "2026-12-11",
+   "dept": "주거복지정책과",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092725",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261211%28%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%29+%EC%A3%BC%EA%B1%B0%EB%B3%B5%EC%A7%80%EC%82%AC++%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EB%8F%84+%EC%9D%B4%EC%9B%83+%EC%A7%80%ED%82%A4%EB%8A%94+%EB%B3%B5%EC%A7%80+%EC%95%88%EC%A0%84%EB%A7%9D+%EC%97%AD%ED%95%A0+%EC%88%98%ED%96%89%ED%95%9C%EB%8B%A4%28%EC%A3%BC%EA%B1%B0%EB%B3%B5%EC%A7%80%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "tags": [
+    "전월세"
+   ],
+   "section": "주택토지",
+   "short": "주거복지사, 공인중개사도 이웃 지키는 복지 안전망 역할 수행한다",
+   "summary": [
+    "복지부·국토부 등 6개 기관, 11일 복지 위기가구 발굴 업무협약 체결",
+    "주거복지사·공인중개사 등이 위기가구 발견 시 복지위기 알림 앱으로 즉시 도움 요청"
+   ],
+   "tag": "전월세"
+  },
+  {
+   "id": "95092723",
+   "title": "주택공급 통합지원센터 개소·민간정비현장 밀착지원으로 사업 전 주기 맞춤 지원",
+   "date": "2026-12-10",
+   "dept": "주택공급정책과",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092723",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261210%28%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%29+%EC%A0%9C5%EC%B0%A8_%EC%A3%BC%ED%83%9D%EA%B3%B5%EA%B8%89_%EC%A0%95%EB%A1%80%EB%B8%8C%EB%A6%AC%ED%95%91.pdf",
+   "tags": [
+    "공급",
+    "청약·분양"
+   ],
+   "section": "주택토지",
+   "short": "주택공급 통합지원센터 개소·민간정비현장 밀착지원으로 사업 전 주기 맞춤 지원",
+   "summary": [
+    "인허가부터 시공까지 민간정비현장 전문 컨설팅, 주택공급 전 과정 상 행정·금융애로 통합 지원",
+    "LH 미분양 매입확약 민간택지까지 확대, 민간의 적극적인 주택공급 참여 유도",
+    "역세권 등 입지가 우수한 신축 지식산업센터 활용 단기 주택공급도 병행"
+   ],
+   "tag": "공급"
+  }
+ ],
+ "others": [
+  {
+   "id": "95092717",
+   "title": "전세사기피해자등 472건 추가 결정",
+   "date": "2026-12-09",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092717",
+   "tags": [
+    "전월세"
+   ]
+  },
+  {
+   "id": "95092711",
+   "title": "지적도와 토지대장을 합친 지적통합증명부 도입",
+   "date": "2026-12-08",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092711",
+   "tags": [
+    "기타"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,17 @@
 {
- "updated": "2026-12-04 18:47",
+ "updated": "2026-12-11 19:18",
  "source": "국토교통부 보도자료 (공공누리 제1유형)",
  "this_week": {
+  "start": "2026-12-07",
+  "label": "12월 2주차",
+  "ids": [
+   "95092725",
+   "95092723",
+   "95092717",
+   "95092711"
+  ]
+ },
+ "last_week": {
   "start": "2026-11-30",
   "label": "12월 1주차",
   "ids": [
@@ -13,19 +23,82 @@
    "95092655"
   ]
  },
- "last_week": {
-  "start": "2026-11-23",
-  "label": "11월 4주차",
-  "ids": [
-   "95092651",
-   "95092654",
-   "95092650",
-   "95092645",
-   "95092639",
-   "95092637"
-  ]
- },
  "items": [
+  {
+   "id": "95092725",
+   "title": "주거복지사, 공인중개사도 이웃 지키는 복지 안전망 역할 수행한다",
+   "section": "주택토지",
+   "date": "2026-12-11",
+   "subs": [
+    "복지부·국토부 등 6개 기관, 11일 복지 위기가구 발굴 업무협약 체결",
+    "주거복지사·공인중개사 등이 위기가구 발견 시 복지위기 알림 앱으로 즉시 도움 요청"
+   ],
+   "dept": "주거복지정책과",
+   "time": "2026-12-11 10:30",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261211%28%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%29+%EC%A3%BC%EA%B1%B0%EB%B3%B5%EC%A7%80%EC%82%AC++%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EB%8F%84+%EC%9D%B4%EC%9B%83+%EC%A7%80%ED%82%A4%EB%8A%94+%EB%B3%B5%EC%A7%80+%EC%95%88%EC%A0%84%EB%A7%9D+%EC%97%AD%ED%95%A0+%EC%88%98%ED%96%89%ED%95%9C%EB%8B%A4%28%EC%A3%BC%EA%B1%B0%EB%B3%B5%EC%A7%80%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261210_160700_583.hwpx&FileName=261211(보도자료) 주거복지사  공인중개사도 이웃 지키는 복지 안전망 역할 수행한다(주거복지정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092725",
+   "tags": [
+    "전월세"
+   ]
+  },
+  {
+   "id": "95092723",
+   "title": "주택공급 통합지원센터 개소·민간정비현장 밀착지원으로 사업 전 주기 맞춤 지원",
+   "section": "주택토지",
+   "date": "2026-12-10",
+   "subs": [
+    "인허가부터 시공까지 민간정비현장 전문 컨설팅, 주택공급 전 과정 상 행정·금융애로 통합 지원",
+    "LH 미분양 매입확약 민간택지까지 확대, 민간의 적극적인 주택공급 참여 유도",
+    "역세권 등 입지가 우수한 신축 지식산업센터 활용 단기 주택공급도 병행"
+   ],
+   "dept": "주택공급정책과",
+   "time": "2026-12-10 14:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261210%28%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%29+%EC%A0%9C5%EC%B0%A8_%EC%A3%BC%ED%83%9D%EA%B3%B5%EA%B8%89_%EC%A0%95%EB%A1%80%EB%B8%8C%EB%A6%AC%ED%95%91.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261210_151859_257.hwpx&FileName=(안건1) 주택공급 통합지원센터.hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092723",
+   "tags": [
+    "공급",
+    "청약·분양"
+   ]
+  },
+  {
+   "id": "95092717",
+   "title": "전세사기피해자등 472건 추가 결정",
+   "section": "주택토지",
+   "date": "2026-12-09",
+   "subs": [
+    "특별법 시행 이후 누적 42,511건 결정, 주거·금융·법률 등 87,236건 지원",
+    "LH, 피해주택 12,301호 매입… 피해자 주거안정 지원 지속"
+   ],
+   "dept": "피해지원총괄과",
+   "time": "2026-12-09 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261210%28%EC%A1%B0%EA%B0%84%29+%EC%A0%84%EC%84%B8%EC%82%AC%EA%B8%B0%ED%94%BC%ED%95%B4%EC%9E%90%EB%93%B1+472%EA%B1%B4+%EC%B6%94%EA%B0%80+%EA%B2%B0%EC%A0%95%28%ED%94%BC%ED%95%B4%EC%A7%80%EC%9B%90%EC%B4%9D%EA%B4%84%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261209_084256_470.hwpx&FileName=261210(조간) 전세사기피해자등 472건 추가 결정(피해지원총괄과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092717",
+   "tags": [
+    "전월세"
+   ]
+  },
+  {
+   "id": "95092711",
+   "title": "지적도와 토지대장을 합친 지적통합증명부 도입",
+   "section": "주택토지",
+   "date": "2026-12-08",
+   "subs": [
+    "서류 발급을 반으로(2장→1장), 도면과 토지정보를 한눈에 확인",
+    "현대인의 감각에 맞게 지적 민원서류를 세로서식으로 통일",
+    "디지털에 취약한 65세 이상 고령자 본인 소유 지적서류 방문 발급 수수료 면제"
+   ],
+   "dept": "공간정보제도과",
+   "time": "2026-12-08 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261209%28%EC%A1%B0%EA%B0%84%29+%EC%A7%80%EC%A0%81%EB%8F%84%EC%99%80+%ED%86%A0%EC%A7%80%EB%8C%80%EC%9E%A5%EC%9D%84+%ED%95%A9%EC%B9%9C+%EC%A7%80%EC%A0%81%ED%86%B5%ED%95%A9%EC%A6%9D%EB%AA%85%EB%B6%80+%EB%8F%84%EC%9E%85%28%EA%B3%B5%EA%B0%84%EC%A0%95%EB%B3%B4%EC%A0%9C%EB%8F%84%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261208_083156_389.hwpx&FileName=261209(조간) 지적도와 토지대장을 합친 지적통합증명부 도입(공간정보제도과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092711",
+   "tags": [
+    "기타"
+   ]
+  },
   {
    "id": "95092680",
    "title": "‘집값 띄우기’ 등 허위거래 막는다 미등기 아파트 1,518건 전수 조사",
