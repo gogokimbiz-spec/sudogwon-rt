@@ -443,6 +443,9 @@ jobs:
   notify:
     needs: [build, deploy]
     runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONPATH: ${{ github.workspace }}/netfix   # 2026-12-14: 카카오 연결 시간 초과 때 자동 재시도 (netfix/sitecustomize.py)
     steps:
       - uses: actions/checkout@v4
       - name: 오늘 요약 받기
