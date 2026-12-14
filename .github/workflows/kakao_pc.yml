@@ -4,6 +4,12 @@ name: 카톡 다시 보내기 (내 PC)
 # 평소에는 '매일 실거래 갱신'의 notify_pc 잡이 카톡 실패 때 자동으로 같은 일을 합니다.
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        description: 'all=매일 카톡(실거래·전세)+요일별 카톡 / extra=요일별 카톡만(상승률·청약·갭 등)'
+        type: choice
+        options: ['all', 'extra']
+        default: 'all'
 
 permissions:
   contents: read
@@ -32,4 +38,4 @@ jobs:
           if exist "C:\Program Files\Python313\python.exe" set "PY=C:\Program Files\Python313\python.exe"
           if exist "C:\Program Files\Python314\python.exe" set "PY=C:\Program Files\Python314\python.exe"
           "%PY%" -m pip install --quiet --disable-pip-version-check pynacl
-          "%PY%" kakao_pc.py
+          if "${{ inputs.what }}"=="extra" ("%PY%" kakao_pc.py --extra-only) else ("%PY%" kakao_pc.py)
