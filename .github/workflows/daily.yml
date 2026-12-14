@@ -553,3 +553,30 @@ jobs:
         run: |
           curl -sf "${{ needs.deploy.outputs.page_url }}fin/summary.json?t=$(date +%s)" -o fin_summary.json || curl -sf "https://gogokimbiz-spec.github.io/sudogwon-rt/fin/summary.json?t=$(date +%s)" -o fin_summary.json
           python3 kakao_send_fin.py fin_summary.json
+
+  notify_pc:   # 2026-12-14: GitHub 서버 → 카카오 연결이 막혀 notify(카톡)가 실패한 날, PC(한국 IP)에서 실거래·전세 카톡을 대신 보냄
+    needs: [deploy, notify]
+    if: ${{ !cancelled() && needs.notify.result == 'failure' }}
+    runs-on: [self-hosted, Windows]
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: 'utf-8'
+    steps:
+      - uses: actions/checkout@v4
+      - name: PC 에서 카톡 대신 보내기
+        shell: cmd
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          PYTHONPATH: ${{ github.workspace }}\netfix
+        run: |
+          set "PY=python"
+          if exist "C:\Program Files\Python311\python.exe" set "PY=C:\Program Files\Python311\python.exe"
+          if exist "C:\Program Files\Python312\python.exe" set "PY=C:\Program Files\Python312\python.exe"
+          if exist "C:\Program Files\Python313\python.exe" set "PY=C:\Program Files\Python313\python.exe"
+          if exist "C:\Program Files\Python314\python.exe" set "PY=C:\Program Files\Python314\python.exe"
+          "%PY%" -m pip install --quiet --disable-pip-version-check pynacl
+          "%PY%" kakao_pc.py
