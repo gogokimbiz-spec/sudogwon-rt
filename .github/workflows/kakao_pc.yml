@@ -1,0 +1,35 @@
+name: 카톡 다시 보내기 (내 PC)
+
+# 오늘 실거래·전세 카톡을 사장님 PC(한국 IP)에서 다시 보냅니다 (2026-12-14). GitHub 서버에서 카카오 연결이 안 된 날 손으로 실행.
+# 평소에는 '매일 실거래 갱신'의 notify_pc 잡이 카톡 실패 때 자동으로 같은 일을 합니다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: [self-hosted, Windows]
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: 'utf-8'
+    steps:
+      - uses: actions/checkout@v4
+      - name: PC 에서 카톡 보내기
+        shell: cmd
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          PYTHONPATH: ${{ github.workspace }}\netfix
+        run: |
+          set "PY=python"
+          if exist "C:\Program Files\Python311\python.exe" set "PY=C:\Program Files\Python311\python.exe"
+          if exist "C:\Program Files\Python312\python.exe" set "PY=C:\Program Files\Python312\python.exe"
+          if exist "C:\Program Files\Python313\python.exe" set "PY=C:\Program Files\Python313\python.exe"
+          if exist "C:\Program Files\Python314\python.exe" set "PY=C:\Program Files\Python314\python.exe"
+          "%PY%" -m pip install --quiet --disable-pip-version-check pynacl
+          "%PY%" kakao_pc.py
