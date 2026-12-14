@@ -55,14 +55,30 @@ jobs:
   kakao:
     needs: photo
     if: ${{ !cancelled() && needs.photo.result != 'skipped' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows]   # 2026-12-14: GitHub 서버 → 카카오 연결이 막히는 날이 있어 PC(한국 IP)에서 보냄
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: 'utf-8'
     steps:
       - uses: actions/checkout@v4
       - name: 1위 카드 카톡 보내기
+        shell: cmd
         env:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
-          GH_TOKEN: ${{ secrets.GH_PAT }}
+          GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 hero_kakao.py
+          PYTHONPATH: ${{ github.workspace }}\netfix
+        run: |
+          set "PY=python"
+          if exist "C:\Program Files\Python311\python.exe" set "PY=C:\Program Files\Python311\python.exe"
+          if exist "C:\Program Files\Python312\python.exe" set "PY=C:\Program Files\Python312\python.exe"
+          if exist "C:\Program Files\Python313\python.exe" set "PY=C:\Program Files\Python313\python.exe"
+          if exist "C:\Program Files\Python314\python.exe" set "PY=C:\Program Files\Python314\python.exe"
+          "%PY%" -m pip install --quiet --disable-pip-version-check pynacl
+          "%PY%" hero_kakao.py
+          set RC=%ERRORLEVEL%
+          "%PY%" save_rt.py
+          exit /b %RC%
