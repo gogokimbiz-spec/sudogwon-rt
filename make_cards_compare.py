@@ -113,7 +113,7 @@ def main(spec, out):
     d.line((50, 340, W - 50, 340), fill=(200, 192, 176), width=3)
 
     # ── 단지별 상자
-    by, bh = 360, 226
+    by, bh = 356, 252   # 12-16 사용자: 단지명 아래 'OO시 OO구 OO동'
     for i, (name, rows, m, col) in enumerate(((NA, A, ma, RED), (NB, B, mb, NAVY))):
         x0 = 50 + i * 500; x1 = x0 + 480
         sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x0 + 5, by + 8, x1 + 5, by + bh + 8), 18, fill=(120, 100, 70, 38))
@@ -121,29 +121,31 @@ def main(spec, out):
         d.rounded_rectangle((x0, by, x1, by + bh), 18, fill=CARD, outline=LINE, width=2)
         d.rounded_rectangle((x0, by, x1, by + 12), 6, fill=col); d.rectangle((x0, by + 6, x1, by + 12), fill=col)
         bt = spec.get('build_a' if i == 0 else 'build_b'); bw = d.textlength(f'{bt}년 준공', font=F(24, 'Medium')) if bt else 0
-        if bt: d.text((x1 - 26 - bw, by + 34), f'{bt}년 준공', font=F(24, 'Medium'), fill=INK2)
+        if bt: d.text((x1 - 26 - bw, by + 30), f'{bt}년 준공', font=F(24, 'Medium'), fill=INK2)
         ns = 38   # 긴 단지명은 준공연도와 겹치지 않게 줄임 (12-16 '백련산힐스테이트2차')
         while ns > 24 and d.textlength(name, font=F(ns, 'Black')) > (x1 - 26 - bw - 14) - (x0 + 26): ns -= 2
-        d.text((x0 + 26, by + 24 + (38 - ns) * 0.6), name, font=F(ns, 'Black'), fill=col)
+        d.text((x0 + 26, by + 20 + (38 - ns) * 0.6), name, font=F(ns, 'Black'), fill=col)
+        loc = spec.get('loc_a' if i == 0 else 'loc_b') or spec.get('where', '')
+        d.text((x0 + 27, by + 70), loc, font=F(23, 'Medium'), fill=INK2)
         ly = max(r[0][:4] for r in rows)
         lr = max((r for r in rows if r[0][:4] == ly), key=lambda r: (r[1], r[0]))   # 올해 최고가 (직거래 등 낮은 거래에 흔들리지 않게)
-        d.text((x0 + 24, by + 70), eok(lr[1]), font=F(58, 'Black'), fill=col)
-        d.text((x0 + 26, by + 144), f"{ly}년 최고가 · {lr[0][2:4]}.{int(lr[0][5:7])}.{int(lr[0][8:10])} 계약 · {lr[2]}층", font=F(23, 'Medium'), fill=INK)
-        d.line((x0 + 24, by + 180, x1 - 24, by + 180), fill=LINE, width=2)
+        d.text((x0 + 24, by + 98), eok(lr[1]), font=F(56, 'Black'), fill=col)
+        d.text((x0 + 26, by + 170), f"{ly}년 최고가 · {lr[0][2:4]}.{int(lr[0][5:7])}.{int(lr[0][8:10])} 계약 · {lr[2]}층", font=F(23, 'Medium'), fill=INK)
+        d.line((x0 + 24, by + 206, x1 - 24, by + 206), fill=LINE, width=2)
         rate = (m[k1] / m[k0] - 1) * 100; top = max(rows, key=lambda r: (r[1], r[0]))
         x = x0 + 26; s1 = f"{y1 - y0}년 상승률 " if yearly else '상승률 '
-        d.text((x, by + 188), s1, font=F(24, 'Medium'), fill=INK); x += d.textlength(s1, font=F(24, 'Medium'))
-        s2 = f"{rate:+.1f}%"; d.text((x, by + 186), s2, font=F(26, 'Black'), fill=col); x += d.textlength(s2, font=F(26, 'Black'))
-        d.text((x, by + 188), f" · 최고 {eok1(top[1])}", font=F(24, 'Medium'), fill=INK)
+        d.text((x, by + 214), s1, font=F(24, 'Medium'), fill=INK); x += d.textlength(s1, font=F(24, 'Medium'))
+        s2 = f"{rate:+.1f}%"; d.text((x, by + 212), s2, font=F(26, 'Black'), fill=col); x += d.textlength(s2, font=F(26, 'Black'))
+        d.text((x, by + 214), f" · 최고 {eok1(top[1])}", font=F(24, 'Medium'), fill=INK)
 
     # ── 그래프
-    d.text((52, 608), f"{'연도별' if yearly else '분기별'} 중앙값 추이 (점 = 개별 거래)", font=F(28), fill=INK)
+    d.text((52, 628), f"{'연도별' if yearly else '분기별'} 중앙값 추이 (점 = 개별 거래)", font=F(28), fill=INK)
     lx = W - 50
     for name, col in ((NB, NAVY), (NA, RED)):
         w = d.textlength(name, font=F(24, 'Medium')); lx -= w
-        d.text((lx, 612), name, font=F(24, 'Medium'), fill=INK); lx -= 30
-        d.ellipse((lx, 620, lx + 20, 640), fill=col); lx -= 26
-    gx0, gx1, gy0, gy1 = 120, W - 60, 672, 1046
+        d.text((lx, 632), name, font=F(24, 'Medium'), fill=INK); lx -= 30
+        d.ellipse((lx, 640, lx + 20, 660), fill=col); lx -= 26
+    gx0, gx1, gy0, gy1 = 120, W - 60, 694, 1046
     # 12-16 사용자: Y축을 중앙값 범위에 바짝 맞춰 두 선의 차이가 확연하게 (0부터 시작하지 않음 – 눈금 숫자로 표시)
     mv = list(ma.values()) + list(mb.values()); lo, hi = min(mv) * 0.92, max(mv) * 1.02
     step = next(x for x in (1000, 2000, 5000, 10000, 20000, 50000, 100000) if (hi - lo) / x <= 10)

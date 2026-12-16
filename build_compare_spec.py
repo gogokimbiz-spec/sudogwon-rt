@@ -29,7 +29,13 @@ same = a['region'] == b['region']
 where = f"{a['region']} {a['dong']}" + ('' if a['dong'] == b['dong'] else f"·{b['dong']}") if same else f"{a['region']} {a['dong']} · {b['region']} {b['dong']}"
 key = P['key']
 NO = used.index(key) + 1 if key in used else len(used) + 1   # 회차 – used.json 에는 게시할 때 추가 (미리보기는 안 셈)
-spec = dict(title_a=a['name'], title_b=b['name'], build_a=a['build'], build_b=b['build'], where=where, area='전용 84㎡',
+def loc(c):   # '서울 성동구' + '금호동1가' → '서울시 성동구 금호동1가', '과천시' → '과천시 별양동'
+    p = c['region'].split(' ')
+    if len(p) == 2 and not p[0].endswith(('시', '도')): p[0] += '시'
+    return ' '.join(p + [c['dong']])
+
+
+spec = dict(loc_a=loc(a), loc_b=loc(b), title_a=a['name'], title_b=b['name'], build_a=a['build'], build_b=b['build'], where=where, area='전용 84㎡',
             pill='단지 맞대결 · 전용 84㎡', sub2=f'{where} · 전용 84㎡', sub=f'{where} · 전용 84㎡', no=NO,
             a=A, b=B, source='국토교통부 실거래가 · 해제·직거래 제외')
 os.makedirs(OUT, exist_ok=True)
