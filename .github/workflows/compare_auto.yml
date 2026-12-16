@@ -21,6 +21,9 @@ on:
       force:
         description: '직접 지정 (선택) 예) 41135:정자동:파크뷰|41135:정자동:상록마을(우성)1'
         default: ''
+      spec:
+        description: '이미 만든 spec 으로 바로 (선택) 예) compare/out/ep01_spec.json – 짝 고르기·자료 받기 건너뜀'
+        default: ''
 
 permissions:
   contents: write
@@ -41,21 +44,24 @@ jobs:
       - name: 준비
         id: d
         run: |
-          D=$(TZ=Asia/Seoul date +%F); echo "day=$D" >> "$GITHUB_OUTPUT"; echo "dir=compare/out/$D" >> "$GITHUB_OUTPUT"
+          D=$(TZ=Asia/Seoul date +%F); echo "day=$D" >> "$GITHUB_OUTPUT"
+          SP="${{ inputs.spec }}"
+          if [ -n "$SP" ]; then OD="${SP%_spec.json}"; mkdir -p "$OD"; cp "$SP" "$OD/spec.json"; echo "manual=yes" >> "$GITHUB_OUTPUT"; else OD="compare/out/$D"; echo "manual=no" >> "$GITHUB_OUTPUT"; fi
+          echo "dir=$OD" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "schedule" ] && [ -f "compare/out/$D/posted" ]; then echo "오늘은 이미 올렸습니다"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "go=true" >> "$GITHUB_OUTPUT"
           P=no; [ "${{ github.event_name }}" = "schedule" ] && P=yes; [ "${{ inputs.post }}" = "yes" ] && P=yes; echo "post=$P" >> "$GITHUB_OUTPUT"
           which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install -q numpy pillow
       - name: 짝 고르기
-        if: steps.d.outputs.go == 'true'
+        if: steps.d.outputs.go == 'true' && steps.d.outputs.manual != 'yes'
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           PICK_SEED: ${{ inputs.seed }}
           PICK_FORCE: ${{ inputs.force }}
         run: python -u pick_pair.py
       - name: 두 단지 10년 실거래 받기
-        if: steps.d.outputs.go == 'true'
+        if: steps.d.outputs.go == 'true' && steps.d.outputs.manual != 'yes'
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           COMPARE_KINDS: trade
@@ -67,7 +73,7 @@ jobs:
         if: steps.d.outputs.go == 'true'
         run: |
           D=${{ steps.d.outputs.dir }}
-          python build_compare_spec.py $D
+          [ "${{ steps.d.outputs.manual }}" = "yes" ] || python build_compare_spec.py $D
           python make_cards_compare.py $D/spec.json $D/card.png
           python reel/make_reel_compare.py $D/spec.json $D/reel.mp4
           python compare_post.py stats $D
@@ -118,5 +124,5 @@ jobs:
         if: steps.d.outputs.go == 'true' && steps.d.outputs.post == 'yes'
         run: |
           D=${{ steps.d.outputs.dir }}; date '+%F %T' > "$D/posted"
-          python -c "import json;u=json.load(open('compare/used.json',encoding='utf-8'));k=json.load(open('compare/pick.json',encoding='utf-8'))['key'];u+=[k] if k not in u else [];json.dump(u,open('compare/used.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)"
+          [ "${{ steps.d.outputs.manual }}" = "yes" ] || python -c "import json;u=json.load(open('compare/used.json',encoding='utf-8'));k=json.load(open('compare/pick.json',encoding='utf-8'))['key'];u+=[k] if k not in u else [];json.dump(u,open('compare/used.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)"
           git add -A compare && git commit -q -m "단지 맞대결 게시 ${{ steps.d.outputs.day }}" && git pull -q --rebase --autostash && git push -q || true
