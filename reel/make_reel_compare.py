@@ -249,9 +249,9 @@ def scoreboard(im, d, sa, sb, y=190, pulse=None, t=0):
 
 
 # ---------- 장면 ----------
-def corner(j):   # 12-16 사용자: 영문 RED/BLUE CORNER 대신 한글
-    bt = spec.get('build_a' if j == 0 else 'build_b')
-    return f"{'A' if j == 0 else 'B'}단지" + (f' · {bt}년 준공' if bt else '')
+def corner(j):   # 12-16 사용자: 영문 RED/BLUE CORNER 대신 한글 → 단지 위치 'OO시 OO구 OO동 · 준공'
+    bt = spec.get('build_a' if j == 0 else 'build_b'); loc = spec.get('loc_a' if j == 0 else 'loc_b')
+    return (loc or f"{'A' if j == 0 else 'B'}단지") + (f' · {bt}년 준공' if bt else '')
 
 
 def sc_title(t, still=False):
@@ -265,23 +265,31 @@ def sc_title(t, still=False):
     off = (1 - e) * 700
     d.polygon([(0 - off, py0), (W / 2 + 70 - off, py0), (W / 2 - 70 - off, py1), (0 - off, py1)], fill=RED)
     d.polygon([(W / 2 + 70 + off, py0), (W + off, py0), (W + off, py1), (W / 2 - 70 + off, py1)], fill=NAVY)
-    for j, (name, col) in enumerate(((NA, RED), (NB, NAVY))):   # 격투게임처럼 왼쪽 위 / 오른쪽 아래
-        size = 104
-        while d.textlength(name, font=F(size, 'Black')) > 440 and size > 60: size -= 4
+    for j, (name, col) in enumerate(((NA, RED), (NB, NAVY))):   # 격투게임처럼 왼쪽 위 / 오른쪽 아래, 이름 아래 위치·준공
+        size = 104; mw = 440 if j == 0 else 470   # 오른쪽 긴 이름은 VS 와 안 겹치게 더 줄임
+        while d.textlength(name, font=F(size, 'Black')) > mw and size > 56: size -= 4
         f = F(size, 'Black'); tw = d.textlength(name, font=f)
+        loc = spec.get('loc_a' if j == 0 else 'loc_b') or ''; bt = spec.get('build_a' if j == 0 else 'build_b')
+        ls = 34
+        while loc and d.textlength(loc, font=F(ls, 'Black')) > 380 and ls > 22: ls -= 2   # VS 와 겹치지 않게
+        lines = [(loc, F(ls, 'Black')), (f'{bt}년 준공' if bt else '', F(28, 'Bold'))]
+        c2 = GOLD3 if j == 0 else (170, 200, 220)
         if j == 0:
-            x = 50 - off; yy = py0 + 50
-            d.text((x, yy), name, font=f, fill=CARD); d.text((x + 4, yy + size * 1.25), corner(0), font=F(32, 'Black'), fill=GOLD3)
+            x = 50 - off; yy = py0 + 40
+            d.text((x, yy), name, font=f, fill=CARD); y2 = yy + size * 1.22
+            for s_, f_ in lines:
+                if s_: d.text((x + 4, y2), s_, font=f_, fill=c2); y2 += f_.size * 1.3
         else:
-            x = W - 50 - tw + off; yy = py1 - 60 - size * 1.3
-            d.text((x, yy), name, font=f, fill=CARD); lab = corner(1)
-            d.text((W - 54 - d.textlength(lab, font=F(32, 'Black')) + off, yy + size * 1.25), lab, font=F(32, 'Black'), fill=(170, 200, 220))
+            yy = py1 - 34 - size * 1.22 - sum(f_.size * 1.3 for s_, f_ in lines if s_)
+            d.text((W - 50 - tw + off, yy), name, font=f, fill=CARD); y2 = yy + size * 1.22
+            for s_, f_ in lines:
+                if s_: d.text((W - 54 - d.textlength(s_, font=f_) + off, y2), s_, font=f_, fill=c2); y2 += f_.size * 1.3
     # VS 쾅
     if t > 0.5:
-        k = back((t - 0.5) / 0.35); s = (2.2 - 1.2 * k) * 0.68
+        k = back((t - 0.5) / 0.35); s = (2.2 - 1.2 * k) * 0.62
         vs = vs_text()
         vs = vs.resize((max(1, int(vs.width * s)), max(1, int(vs.height * s))), Image.LANCZOS)
-        im.paste(vs, (int(W / 2 - vs.width / 2), int((py0 + py1) / 2 - vs.height / 2)), vs); d = ImageDraw.Draw(im)
+        im.paste(vs, (int(W / 2 - vs.width / 2), int((py0 + py1) / 2 - 20 - vs.height / 2)), vs); d = ImageDraw.Draw(im)
     if t > 0.95:
         e2 = ease((t - 0.95) / 0.4); f = F(62, 'Black'); s2 = span_txt; w = d.textlength(s2, font=f)
         d.rounded_rectangle(((W - w) / 2 - 36, 1250, (W - w) / 2 - 36 + (w + 72) * e2, 1350), 18, fill=INK)
@@ -318,9 +326,11 @@ def sc_round(i, t):
         d.rounded_rectangle((x0, top, x1, top + 360), 26, fill=CARD, outline=LINE, width=2)
         cx = (x0 + x1) / 2
         d.rounded_rectangle((cx - 130, top - 9, cx + 130, top + 9), 9, fill=col)
-        ctext(d, top + 34, name, F(56, 'Black'), col, cx=cx)
+        ctext(d, top + 28, name, F(54, 'Black'), col, cx=cx)
+        loc = spec.get('loc_a' if j == 0 else 'loc_b')
+        if loc: ctext(d, top + 96, loc, F(32, 'Medium'), INK2, cx=cx)
         cnt = ease((t - 0.35 - 0.2 * j) / 1.0); v = r[1] * cnt
-        ctext(d, top + 112, eok(round(v / 100) * 100 if cnt < 1 else r[1]), F(124, 'Black'), col, cx=cx)
+        ctext(d, top + (128 if loc else 112), eok(round(v / 100) * 100 if cnt < 1 else r[1]), F(116 if loc else 124, 'Black'), col, cx=cx)
         sub = f"{r[0][:4]}.{int(r[0][5:7])}.{int(r[0][8:10])} 계약 · {r[2]}층"
         if prev is not None and t > 1.5:
             diff = r[1] - g[prev][1]; sub += f"   {'▲' if diff >= 0 else '▼'}{eok1(abs(diff))}"
