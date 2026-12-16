@@ -3,6 +3,7 @@
 - 같은 캡션 첫 줄이 이미 최근 게시물에 있으면 건너뜁니다 (중복 방지).
 - 실패하면 비정상 종료 → law.yml 이 기존 이미지 게시(post_instagram.py)로 대신 올립니다.
 - 시험: VIDEO_URL=<영상 주소> python3 post_reel.py --test  → 릴스 컨테이너만 만들어 처리 상태(FINISHED)를 확인하고 게시는 하지 않습니다.
+- COVER_URL 이 있으면 그 이미지를 릴스 표지로 씀 (단지 맞대결 썸네일, 2026-12-16)
 필요한 Secret: IG_USER_ID, IG_TOKEN  (IG… 토큰 → graph.instagram.com / EAA… 토큰 → graph.facebook.com)
 """
 import os, sys, json, time, urllib.request, urllib.parse, urllib.error
@@ -71,7 +72,9 @@ try:
 except Exception as e:
     sys.exit(f'영상 주소를 열 수 없습니다: {url} {e}')
 
-cid = api(f'{UID}/media', {'media_type': 'REELS', 'video_url': url, 'caption': cap, 'share_to_feed': 'true'}, post=True)['id']
+params = {'media_type': 'REELS', 'video_url': url, 'caption': cap, 'share_to_feed': 'true'}
+if os.environ.get('COVER_URL', '').strip(): params['cover_url'] = os.environ['COVER_URL'].strip()   # 릴스 표지(썸네일) 이미지 (2026-12-16 단지 맞대결)
+cid = api(f'{UID}/media', params, post=True)['id']
 print('릴스 컨테이너 생성:', cid)
 print('처리 상태:', wait_ready(cid))
 if TEST:
