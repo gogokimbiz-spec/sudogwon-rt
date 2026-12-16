@@ -1,11 +1,20 @@
-name: 단지 맞대결 자동 (수동)
+name: 단지 맞대결 자동 (수 12시)
 
-# 서울·과천·성남·동탄·용인 수지/기흥·안양에서 10년 전 국평 가격 차이가 10% 이내인 두 단지를 골라
-# 10년 실거래를 받고 요약 카드 + 릴스 + 썸네일을 만들어 compare/out/<날짜>/ 에 저장합니다. (아직 게시는 안 함)
-# 처음 실행은 지역 조사(34곳 × 24개월)로 30분쯤, 그다음부터는 받은 달을 다시 쓰므로 빨라집니다.
+# 매주 수요일 12시쯤 – 서울·과천·성남·동탄·용인 수지/기흥·안양에서 10년 전 국평 가격 차이가 10% 이내인 두 단지를 자동으로 골라
+# 10년 실거래로 요약 카드 + 릴스 + 썸네일을 만들고 게시합니다 (12-16 사용자):
+#   카드 이미지 → 블로그 · 카톡 / 릴스 + 썸네일(표지) → 인스타그램
+# 결과는 compare/out/<날짜>/ (spec.json · card.png · reel.mp4 · reel_thumb.png · summary.json · caption.txt). 올린 날은 posted 표시.
+# 수동 실행: post=no 로 만들기만 해서 미리 볼 수 있음. seed 로 다른 짝, force 로 직접 지정.
 on:
+  schedule:
+    - cron: '41 2 * * 3'    # 수 11:41 KST 시작 → 만들기 10~20분 → 12시쯤 게시 (GitHub 예약은 보통 조금 늦게 시작)
   workflow_dispatch:
     inputs:
+      post:
+        description: '게시할까요? (no = 만들기만)'
+        type: choice
+        options: ['no', 'yes']
+        default: 'no'
       seed:
         description: '다른 짝을 뽑고 싶으면 아무 글자 (비우면 오늘 날짜)'
         default: ''
@@ -23,23 +32,30 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: 준비
+        id: d
         run: |
+          D=$(TZ=Asia/Seoul date +%F); echo "day=$D" >> "$GITHUB_OUTPUT"; echo "dir=compare/out/$D" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "compare/out/$D/posted" ]; then echo "오늘은 이미 올렸습니다"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+          P=no; [ "${{ github.event_name }}" = "schedule" ] && P=yes; [ "${{ inputs.post }}" = "yes" ] && P=yes; echo "post=$P" >> "$GITHUB_OUTPUT"
           which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           pip install -q numpy pillow
       - name: 짝 고르기
+        if: steps.d.outputs.go == 'true'
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           PICK_SEED: ${{ inputs.seed }}
           PICK_FORCE: ${{ inputs.force }}
         run: python -u pick_pair.py
       - name: 두 단지 10년 실거래 받기
+        if: steps.d.outputs.go == 'true'
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           COMPARE_KINDS: trade
@@ -47,20 +63,60 @@ jobs:
           export COMPARE_TARGETS=$(python -c "import json;p=json.load(open('compare/pick.json',encoding='utf-8'));print(','.join(sorted({p[s]['code']+':'+p[s]['dong'] for s in 'ab'})))")
           echo "대상 $COMPARE_TARGETS"
           python -u compare_fetch.py
-      - name: 카드·릴스 만들기
+      - name: 카드·릴스·썸네일 만들기
+        if: steps.d.outputs.go == 'true'
         run: |
-          D=compare/out/$(TZ=Asia/Seoul date +%F)
+          D=${{ steps.d.outputs.dir }}
           python build_compare_spec.py $D
           python make_cards_compare.py $D/spec.json $D/card.png
           python reel/make_reel_compare.py $D/spec.json $D/reel.mp4
+          python compare_post.py stats $D
           ls -la $D
-      - name: 저장소에 저장
-        if: always()
+      - name: 저장소에 저장 (게시용 공개 주소)
+        if: always() && steps.d.outputs.go == 'true'
+        id: up
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add compare
-          if git diff --cached --quiet; then echo '바뀐 내용 없음'; exit 0; fi
-          git commit -q -m "단지 맞대결 자동 $(TZ=Asia/Seoul date +%F)"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
-          exit 1
+          git diff --cached --quiet || git commit -q -m "단지 맞대결 자동 ${{ steps.d.outputs.day }}"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 10; done
+          echo "site=https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)/${{ steps.d.outputs.dir }}/" >> "$GITHUB_OUTPUT"
+      - name: 블로그 (카드 이미지)
+        if: steps.d.outputs.go == 'true' && steps.d.outputs.post == 'yes'
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ steps.up.outputs.site }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          ADSENSE_CLIENT: ${{ secrets.ADSENSE_CLIENT }}
+          ADSENSE_SLOT: ${{ secrets.ADSENSE_SLOT }}
+        run: python compare_post.py blog ${{ steps.d.outputs.dir }}
+      - name: 카톡 (카드 이미지)
+        if: steps.d.outputs.go == 'true' && steps.d.outputs.post == 'yes'
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ steps.up.outputs.site }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: python compare_post.py kakao ${{ steps.d.outputs.dir }}
+      - name: 인스타그램 (릴스 + 썸네일 표지)
+        if: steps.d.outputs.go == 'true' && steps.d.outputs.post == 'yes'
+        continue-on-error: true
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          CAPTION_FILE: ${{ steps.d.outputs.dir }}/caption.txt
+          VIDEO_URL: ${{ steps.up.outputs.site }}reel.mp4
+          COVER_URL: ${{ steps.up.outputs.site }}reel_thumb.png
+        run: python3 post_reel.py
+      - name: 올렸다는 표시
+        if: steps.d.outputs.go == 'true' && steps.d.outputs.post == 'yes'
+        run: |
+          D=${{ steps.d.outputs.dir }}; date '+%F %T' > "$D/posted"
+          python -c "import json;u=json.load(open('compare/used.json',encoding='utf-8'));k=json.load(open('compare/pick.json',encoding='utf-8'))['key'];u+=[k] if k not in u else [];json.dump(u,open('compare/used.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)"
+          git add -A compare && git commit -q -m "단지 맞대결 게시 ${{ steps.d.outputs.day }}" && git pull -q --rebase --autostash && git push -q || true
