@@ -65,7 +65,7 @@ def stats():
              f"• {k1 - k0}년 상승률(연도별 중앙값): {NA} {ra:+.1f}% vs {NB} {rb:+.1f}%",
              f"• 가격 차이 {eok(abs(out['gap0']))} → {eok(abs(out['gap1']))}", '',
              ('반전! ' if out['twist'] else '') + f"상승률은 {rate_win} 승", '',
-             '다음 맞대결 원하는 단지를 댓글로 남겨주세요 👇', '', '자료: 국토교통부 실거래가 (해제·직거래 제외)',
+             '다음 맞대결 원하는 단지를 댓글로 남겨주세요 👇', '', '자료: ' + S.get('source', '국토교통부 실거래가'),
              '#단지맞대결 #아파트 #실거래가 #부동산 #국평 #아파트값 ' + ' '.join('#' + w.replace(' ', '') for w in dict.fromkeys([NA, NB]))]
     open(os.path.join(D, 'caption.txt'), 'w', encoding='utf-8').write('\n'.join(lines))
     json.dump(out, open(os.path.join(D, 'summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -97,7 +97,7 @@ def blog():
              f"두 단지 가격 차이는 {esc(eok(abs(M['gap0'])))}에서 {esc(eok(abs(M['gap1'])))}로 {'줄었' if abs(M['gap1']) < abs(M['gap0']) else '벌어졌'}어요.</p>",
              f"<h3>결론</h3>{P}{esc(concl)}</p>",
              '<h3>이렇게 비교했어요</h3>',
-             f"{P}국토교통부 아파트 매매 실거래가에서 두 단지의 전용 83~86㎡ 거래만 모았어요(해제·직거래 제외, {esc(NA)} {M['n_a']}건 · {esc(NB)} {M['n_b']}건). "
+             f"{P}국토교통부 아파트 매매 실거래가에서 두 단지의 전용 83~86㎡ 거래만 모았어요({'해제·직거래' if '직거래' in S.get('source', '') else '해제 거래'} 제외, {esc(NA)} {M['n_a']}건 · {esc(NB)} {M['n_b']}건). "
              "그해 최고가는 그해 가장 비싸게 계약된 한 건이고, 상승률은 한 해 거래의 중앙값끼리 비교해서 튀는 거래의 영향을 줄였어요. "
              "거래가 적은 해는 숫자가 크게 흔들릴 수 있으니 흐름으로 봐 주세요.</p>",
              f'<p style="margin:20px 0"><a href="{MAP}" style="display:inline-block;padding:12px 18px;border-radius:12px;background:#284B63;color:#fff;font-weight:bold;text-decoration:none">🏠 수도권 아파트 실거래가 지도 ›</a></p>',
