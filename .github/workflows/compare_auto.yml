@@ -1,0 +1,66 @@
+name: 단지 맞대결 자동 (수동)
+
+# 서울·과천·성남·동탄·용인 수지/기흥·안양에서 10년 전 국평 가격 차이가 10% 이내인 두 단지를 골라
+# 10년 실거래를 받고 요약 카드 + 릴스 + 썸네일을 만들어 compare/out/<날짜>/ 에 저장합니다. (아직 게시는 안 함)
+# 처음 실행은 지역 조사(34곳 × 24개월)로 30분쯤, 그다음부터는 받은 달을 다시 쓰므로 빨라집니다.
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: '다른 짝을 뽑고 싶으면 아무 글자 (비우면 오늘 날짜)'
+        default: ''
+      force:
+        description: '직접 지정 (선택) 예) 41135:정자동:파크뷰|41135:정자동:상록마을(우성)1'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compare-data
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 준비
+        run: |
+          which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q numpy pillow
+      - name: 짝 고르기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          PICK_SEED: ${{ inputs.seed }}
+          PICK_FORCE: ${{ inputs.force }}
+        run: python -u pick_pair.py
+      - name: 두 단지 10년 실거래 받기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          COMPARE_KINDS: trade
+        run: |
+          export COMPARE_TARGETS=$(python -c "import json;p=json.load(open('compare/pick.json',encoding='utf-8'));print(','.join(sorted({p[s]['code']+':'+p[s]['dong'] for s in 'ab'})))")
+          echo "대상 $COMPARE_TARGETS"
+          python -u compare_fetch.py
+      - name: 카드·릴스 만들기
+        run: |
+          D=compare/out/$(TZ=Asia/Seoul date +%F)
+          python build_compare_spec.py $D
+          python make_cards_compare.py $D/spec.json $D/card.png
+          python reel/make_reel_compare.py $D/spec.json $D/reel.mp4
+          ls -la $D
+      - name: 저장소에 저장
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add compare
+          if git diff --cached --quiet; then echo '바뀐 내용 없음'; exit 0; fi
+          git commit -q -m "단지 맞대결 자동 $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
