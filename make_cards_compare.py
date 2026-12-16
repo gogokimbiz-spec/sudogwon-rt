@@ -120,9 +120,11 @@ def main(spec, out):
         im.paste(sh, (0, 0), sh); d = ImageDraw.Draw(im)
         d.rounded_rectangle((x0, by, x1, by + bh), 18, fill=CARD, outline=LINE, width=2)
         d.rounded_rectangle((x0, by, x1, by + 12), 6, fill=col); d.rectangle((x0, by + 6, x1, by + 12), fill=col)
-        d.text((x0 + 26, by + 24), name, font=F(38, 'Black'), fill=col)
-        bt = spec.get('build_a' if i == 0 else 'build_b')
-        if bt: d.text((x1 - 26 - d.textlength(f'{bt}년 준공', font=F(24, 'Medium')), by + 34), f'{bt}년 준공', font=F(24, 'Medium'), fill=INK2)
+        bt = spec.get('build_a' if i == 0 else 'build_b'); bw = d.textlength(f'{bt}년 준공', font=F(24, 'Medium')) if bt else 0
+        if bt: d.text((x1 - 26 - bw, by + 34), f'{bt}년 준공', font=F(24, 'Medium'), fill=INK2)
+        ns = 38   # 긴 단지명은 준공연도와 겹치지 않게 줄임 (12-16 '백련산힐스테이트2차')
+        while ns > 24 and d.textlength(name, font=F(ns, 'Black')) > (x1 - 26 - bw - 14) - (x0 + 26): ns -= 2
+        d.text((x0 + 26, by + 24 + (38 - ns) * 0.6), name, font=F(ns, 'Black'), fill=col)
         ly = max(r[0][:4] for r in rows)
         lr = max((r for r in rows if r[0][:4] == ly), key=lambda r: (r[1], r[0]))   # 올해 최고가 (직거래 등 낮은 거래에 흔들리지 않게)
         d.text((x0 + 24, by + 70), eok(lr[1]), font=F(58, 'Black'), fill=col)
