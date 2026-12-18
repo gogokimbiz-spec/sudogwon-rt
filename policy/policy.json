@@ -1,7 +1,19 @@
 {
- "updated": "2026-12-11 19:18",
+ "updated": "2026-12-19 00:18",
  "source": "국토교통부 보도자료 (공공누리 제1유형)",
  "this_week": {
+  "start": "2026-12-14",
+  "label": "12월 3주차",
+  "ids": [
+   "95092761",
+   "95092757",
+   "95092753",
+   "95092739",
+   "95092738",
+   "95092737"
+  ]
+ },
+ "last_week": {
   "start": "2026-12-07",
   "label": "12월 2주차",
   "ids": [
@@ -11,19 +23,114 @@
    "95092711"
   ]
  },
- "last_week": {
-  "start": "2026-11-30",
-  "label": "12월 1주차",
-  "ids": [
-   "95092680",
-   "95092678",
-   "95092673",
-   "95092666",
-   "95092664",
-   "95092655"
-  ]
- },
  "items": [
+  {
+   "id": "95092761",
+   "title": "[차관동정] 정의경 제2차관, “새 보금자리 들어서는 동부권, 입주에 맞춰 출퇴근길 차질 없이 열어야”",
+   "section": "교통물류",
+   "date": "2026-12-18",
+   "subs": [
+    "18일 남양주왕숙에서 「교통 인프라 TF」 동부권 점검회의 및 현장점검"
+   ],
+   "dept": "교통정책총괄과",
+   "time": "2026-12-18 13:32",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261218%28%EB%8F%99%EC%A0%95%29+%EC%A0%95%EC%9D%98%EA%B2%BD+%EC%A0%9C2%EC%B0%A8%EA%B4%80+%E2%80%9C%EC%83%88+%EB%B3%B4%EA%B8%88%EC%9E%90%EB%A6%AC+%EB%93%A4%EC%96%B4%EC%84%9C%EB%8A%94+%EB%8F%99%EB%B6%80%EA%B6%8C+%EC%9E%85%EC%A3%BC%EC%97%90+%EB%A7%9E%EC%B6%B0+%EC%B6%9C%ED%87%B4%EA%B7%BC%EA%B8%B8+%EC%B0%A8%EC%A7%88+%EC%97%86%EC%9D%B4+%EC%97%B4%EC%96%B4%EC%95%BC%28%EA%B5%90%ED%86%B5%EC%A0%95%EC%B1%85%EC%B4%9D%EA%B4%84%EA%B3%BC+%EB%93%B1%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261218_133205_330.hwpx&FileName=261218(동정) 정의경 제2차관 “새 보금자리 들어서는 동부권 입주에 맞춰 출퇴근길 차질 없이 열어야(교통정책총괄과 등).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092761",
+   "tags": [
+    "동정",
+    "공급"
+   ]
+  },
+  {
+   "id": "95092757",
+   "title": "2025년 부동산서비스산업 실태조사 결과",
+   "section": "주택토지",
+   "date": "2026-12-18",
+   "subs": [],
+   "dept": "토지정책과",
+   "time": "2026-12-18 06:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261218%28%EC%84%9D%EA%B0%84%29+2025%EB%85%84+%EB%B6%80%EB%8F%99%EC%82%B0%EC%84%9C%EB%B9%84%EC%8A%A4%EC%82%B0%EC%97%85+%EC%8B%A4%ED%83%9C%EC%A1%B0%EC%82%AC+%EA%B2%B0%EA%B3%BC%28%ED%86%A0%EC%A7%80%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261217_142645_524.hwpx&FileName=261218(석간) 2025년 부동산서비스산업 실태조사 결과(토지정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092757",
+   "tags": [
+    "통계·동향"
+   ]
+  },
+  {
+   "id": "95092753",
+   "title": "안심신탁 월세도 받고 주택연금도 받으세요. 전월세 안심신탁-주택연금 연계, ’27.1.1일부터 시행",
+   "section": "주택토지",
+   "date": "2026-12-17",
+   "subs": [
+    "안심신탁 계약 후 수도권→비수도권 이주 시 주택연금 계속 수령 가능토록 개선(’27.1~)",
+    "안심신탁 모집공고(11.4) 후 누적 998건 신청 접수, 12월 17일 1호 계약 체결",
+    "임차인 예치금을 운용하여 임대인 월수익을 제공하는 주택공급 활성화펀드 조성 착수"
+   ],
+   "dept": "주택기금과",
+   "time": "2026-12-17 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261218%28%EC%A1%B0%EA%B0%84%29+%EC%95%88%EC%8B%AC%EC%8B%A0%ED%83%81+%EC%9B%94%EC%84%B8%EB%8F%84+%EB%B0%9B%EA%B3%A0+%EC%A3%BC%ED%83%9D%EC%97%B0%EA%B8%88%EB%8F%84+%EB%B0%9B%EC%9C%BC%EC%84%B8%EC%9A%94%28%EC%A3%BC%ED%83%9D%EA%B8%B0%EA%B8%88%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261217_083527_814.hwpx&FileName=261218(조간) 안심신탁 월세도 받고 주택연금도 받으세요(주택기금과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092753",
+   "tags": [
+    "전월세",
+    "법령·제도"
+   ]
+  },
+  {
+   "id": "95092739",
+   "title": "「도시정비법 시행령」 개정안 입법예고",
+   "section": "주택토지",
+   "date": "2026-12-15",
+   "subs": [
+    "소형주택 공급 시 공원·녹지 기준 완화, 방화·방풍시설 등 방재시설 매입 절차 간소화 등 정비사업 지원 강화"
+   ],
+   "dept": "주택정비정책과",
+   "time": "2026-12-15 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261216%28%EC%A1%B0%EA%B0%84%29+%E3%80%8C%EB%8F%84%EC%8B%9C%EC%A0%95%EB%B9%84%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9%E3%80%8D+%EA%B0%9C%EC%A0%95%EC%95%88+%EC%9E%85%EB%B2%95%EC%98%88%EA%B3%A0%28%EC%A3%BC%ED%83%9D%EC%A0%95%EB%B9%84%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261215_082511_570.hwpx&FileName=261216(조간) 「도시정비법 시행령」 개정안 입법예고(주택정비정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092739",
+   "tags": [
+    "법령·제도",
+    "공급"
+   ]
+  },
+  {
+   "id": "95092738",
+   "title": "“내게 맞는 주거복지 정책, 한자리에서 만나세요” ··· 16일 「2026 대한민국 주거복지 페스타」 개최",
+   "section": "주택토지",
+   "date": "2026-12-15",
+   "subs": [
+    "매입임대·청년주거 정책 안내부터 전세사기 예방·금융 상담까지"
+   ],
+   "dept": "주거복지정책과",
+   "time": "2026-12-15 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261216%28%EC%A1%B0%EA%B0%84%29+%E3%80%8C2026+%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD+%EC%A3%BC%EA%B1%B0%EB%B3%B5%EC%A7%80+%ED%8E%98%EC%8A%A4%ED%83%80%E3%80%8D+%EA%B0%9C%EC%B5%9C%28%EC%A3%BC%EA%B1%B0%EB%B3%B5%EC%A7%80%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261215_082344_938.hwpx&FileName=261216(조간) 「2026 대한민국 주거복지 페스타」 개최(주거복지정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092738",
+   "tags": [
+    "전월세"
+   ]
+  },
+  {
+   "id": "95092737",
+   "title": "’27년 표준지·표준주택 공시가격(안), 16일부터 열람",
+   "section": "주택토지",
+   "date": "2026-12-15",
+   "subs": [
+    "전국 표준지 3.64%, 표준주택 2.83% 상승 ··· 시세반영률은 올해와 동일",
+    "내년 1월 4일까지 소유자 의견 접수, 1월 22일 공시 예정"
+   ],
+   "dept": "부동산평가과",
+   "time": "2026-12-15 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261216%28%EC%A1%B0%EA%B0%84%29+%E2%80%9927%EB%85%84+%ED%91%9C%EC%A4%80%EC%A7%80%C2%B7%ED%91%9C%EC%A4%80%EC%A3%BC%ED%83%9D+%EA%B3%B5%EC%8B%9C%EA%B0%80%EA%B2%A9%28%EC%95%88%29++16%EC%9D%BC%EB%B6%80%ED%84%B0+%EC%97%B4%EB%9E%8C%28%EB%B6%80%EB%8F%99%EC%82%B0%ED%8F%89%EA%B0%80%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261215_082235_329.hwpx&FileName=261216(조간) ’27년 표준지·표준주택 공시가격(안)  16일부터 열람(부동산평가과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092737",
+   "tags": [
+    "규제·금융",
+    "통계·동향"
+   ]
+  },
   {
    "id": "95092725",
    "title": "주거복지사, 공인중개사도 이웃 지키는 복지 안전망 역할 수행한다",
