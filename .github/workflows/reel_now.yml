@@ -45,6 +45,9 @@ jobs:
           VIDEO_URL: ${{ env.VIDEO_URL }}
           SITE_URL: ${{ env.SITE }}
           FORCE: '1'
+          POLL_FILE: law_poll.json        # 공감 투표 (12-20)
+          POLL_EXTENDED: '1'
+          POLL_QUESTION: '🗳️ 이 판결, 공감하시나요? 투표해 주세요!'
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 post_reel.py
