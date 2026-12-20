@@ -58,7 +58,7 @@ def stats():
     title = f"[단지 맞대결 {tag.strip()}] {NA} vs {NB} | {k1 - k0}년간 어디가 더 올랐을까?".replace('[단지 맞대결 ]', '[단지 맞대결]')
     out['title'] = title
     r0, r2 = rounds[0], rounds[-1]
-    lines = [f"🥊 단지 맞대결 {tag}| {k1 - k0}년간 어디가 더 올랐을까?", '', f"{NA} vs {NB} ({out['area']})", out['where'], '',
+    lines = [f"🗳️ 앞으로 {k1 - k0}년, 어디가 더 오를까요? 투표해 주세요!", '', f"🥊 단지 맞대결 {tag}| {k1 - k0}년간 어디가 더 올랐을까?", '', f"{NA} vs {NB} ({out['area']})", out['where'], '',
              f"• {r0['label'] or r0['year']}({r0['year']}) 최고가: {NA} {eok(r0['a'])} / {NB} {eok(r0['b'])}",
              f"• {r2['label'] or r2['year']}({r2['year']}) 최고가: {NA} {eok(r2['a'])} / {NB} {eok(r2['b'])}",
              f"• 가격 대결 {sa}:{sb}" + (f" → {price_win} 승" if price_win else ''),
@@ -68,6 +68,7 @@ def stats():
              '다음 맞대결 원하는 단지를 댓글로 남겨주세요 👇', '', '자료: ' + S.get('source', '국토교통부 실거래가'),
              '#단지맞대결 #아파트 #실거래가 #부동산 #국평 #아파트값 ' + ' '.join('#' + w.replace(' ', '') for w in dict.fromkeys([NA, NB]))]
     open(os.path.join(D, 'caption.txt'), 'w', encoding='utf-8').write('\n'.join(lines))
+    json.dump({'option_a': NA[:25], 'option_b': NB[:25]}, open(os.path.join(D, 'poll.json'), 'w', encoding='utf-8'), ensure_ascii=False)   # 인스타 투표 선택지 (12-20)
     json.dump(out, open(os.path.join(D, 'summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(title)
 

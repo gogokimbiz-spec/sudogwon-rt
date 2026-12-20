@@ -74,10 +74,24 @@ except Exception as e:
 
 params = {'media_type': 'REELS', 'video_url': url, 'caption': cap, 'share_to_feed': 'true'}
 if os.environ.get('COVER_URL', '').strip(): params['cover_url'] = os.environ['COVER_URL'].strip()   # 릴스 표지(썸네일) 이미지 (2026-12-16 단지 맞대결)
-cid = api(f'{UID}/media', params, post=True)['id']
+PF = os.environ.get('POLL_FILE', '').strip()   # 투표(캡션 애드온, 2026-12-20 단지 맞대결): {"option_a":..,"option_b":..}
+if PF and os.path.exists(PF):
+    params['poll_attachment'] = json.dumps(json.load(open(PF, encoding='utf-8')), ensure_ascii=False, separators=(',', ':'))
+    if os.environ.get('POLL_EXTENDED', '') == '1': params['is_poll_duration_extended'] = 'true'   # 기간 제한 없이 계속
+    print('투표 붙임:', params['poll_attachment'], '(기간 제한 없음)' if 'is_poll_duration_extended' in params else '(3일)')
+try:
+    cid = api(f'{UID}/media', params, post=True)['id']
+except Exception as e:
+    if 'poll_attachment' not in params: raise
+    print('::warning::투표를 붙인 컨테이너 생성 실패 – 투표 없이 다시 시도:', str(e)[:300])
+    params.pop('poll_attachment', None); params.pop('is_poll_duration_extended', None)
+    cid = api(f'{UID}/media', params, post=True)['id']
 print('릴스 컨테이너 생성:', cid)
 print('처리 상태:', wait_ready(cid))
 if TEST:
     print('시험 성공: 릴스 컨테이너가 FINISHED 상태입니다 (게시는 하지 않았습니다).'); sys.exit(0)
-mid = api(f'{UID}/media_publish', {'creation_id': cid}, post=True)['id']
+pub = api(f'{UID}/media_publish', {'creation_id': cid}, post=True); mid = pub['id']
 print('릴스 게시 완료:', mid)
+if 'poll_attachment' in params:
+    st_ = pub.get('caption_add_on_attachment_status')
+    print('::warning::투표가 붙지 않았습니다:', st_) if st_ else print('투표 붙음 확인')
