@@ -55,15 +55,19 @@ else:
     law = [p for p in P.get('posts', []) if p.get('key') == 'law']
     if not law: sys.exit('posts.json 에 판례(law) 게시물이 없습니다')
     cap = law[0]['caption']; url = os.environ.get('VIDEO_URL', '').strip() or SITE + 'law/reel.mp4'
-    first = cap.split('\n')[0].strip()
+    head = lambda c: next((l.strip() for l in (c or '').split('\n') if l.strip() and not l.strip().startswith('🗳')), '')   # 투표 질문 줄은 빼고 비교 (12-20)
+    first = head(cap)
     if os.environ.get('FORCE') == '1': first = None   # 일부러 다시 올릴 때 (중복 확인 건너뜀)
     try:
         for m in api(f'{UID}/media', {'fields': 'caption', 'limit': 15}).get('data', []):
-            if first and (m.get('caption') or '').split('\n')[0].strip() == first:
+            if first and head(m.get('caption')) == first:
                 print('이미 올라간 게시물이라 건너뜁니다.'); sys.exit(0)
     except SystemExit: raise
     except Exception as e:
         print('최근 게시물 확인 실패 (계속 진행):', str(e)[:200])
+
+PQ = os.environ.get('POLL_QUESTION', '').strip()   # 판례 공감 투표 질문 (12-20): 캡션 맨 앞에 붙임 (인스타는 캡션을 투표 질문으로 보여줌)
+if PQ and not TEST and not cap.startswith(PQ): cap = PQ + '\n\n' + cap
 
 # 영상 주소 확인
 try:
