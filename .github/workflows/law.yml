@@ -142,6 +142,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
+          POLL_FILE: law_poll.json        # 공감 투표 (12-20 사용자: 공감형)
+          POLL_EXTENDED: '1'              # 기간 제한 없이 계속
+          POLL_QUESTION: '🗳️ 이 판결, 공감하시나요? 투표해 주세요!'
         run: |
           # 판례는 릴스로 올림 (영상이 없거나 릴스 게시가 실패하면 기존 이미지 게시로 대신)
           if [ -f law_now/law/reel.mp4 ]; then python3 post_reel.py || python3 post_instagram.py; else python3 post_instagram.py; fi
