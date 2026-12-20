@@ -119,6 +119,8 @@ jobs:
           CAPTION_FILE: ${{ steps.d.outputs.dir }}/caption.txt
           VIDEO_URL: ${{ steps.up.outputs.site }}reel.mp4
           COVER_URL: ${{ steps.up.outputs.site }}reel_thumb.png
+          POLL_FILE: ${{ steps.d.outputs.dir }}/poll.json    # 투표: 두 단지 중 앞으로 더 오를 곳 (12-20)
+          POLL_EXTENDED: '1'                                  # 기간 제한 없이 계속 열어 둠 (조회수 적어 늦게 보는 사람도 투표)
         run: python3 post_reel.py
       - name: 올렸다는 표시
         if: steps.d.outputs.go == 'true' && steps.d.outputs.post == 'yes'
