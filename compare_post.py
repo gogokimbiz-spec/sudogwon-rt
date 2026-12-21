@@ -113,6 +113,7 @@ def blog():
         'client_id': env['BLOGGER_CLIENT_ID'], 'client_secret': env['BLOGGER_CLIENT_SECRET'],
         'refresh_token': env['BLOGGER_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}).encode()))['access_token']
     H = {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json; charset=utf-8'}
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'BLOG_OFF')): print('BLOG_OFF 파일이 있어 블로그 자동 글을 건너뜁니다 (12-21, 애드센스 대비)'); sys.exit(0)
     API = f"https://www.googleapis.com/blogger/v3/blogs/{env['BLOGGER_BLOG_ID']}/posts"
     items = json.load(urllib.request.urlopen(urllib.request.Request(API + '/search?' + urllib.parse.urlencode({'q': f'{NA} {NB}', 'fetchBodies': 'false'}), headers=H))).get('items', [])
     same = [p for p in items if p.get('title', '') == M['title']]
