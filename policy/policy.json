@@ -1,10 +1,22 @@
 {
- "updated": "2026-12-19 00:18",
+ "updated": "2026-12-26 00:58",
  "source": "국토교통부 보도자료 (공공누리 제1유형)",
  "this_week": {
+  "start": "2026-12-21",
+  "label": "12월 4주차",
+  "ids": [
+   "95092786",
+   "95092778",
+   "95092779",
+   "95092772"
+  ]
+ },
+ "last_week": {
   "start": "2026-12-14",
   "label": "12월 3주차",
   "ids": [
+   "95092767",
+   "95092764",
    "95092761",
    "95092757",
    "95092753",
@@ -13,17 +25,116 @@
    "95092737"
   ]
  },
- "last_week": {
-  "start": "2026-12-07",
-  "label": "12월 2주차",
-  "ids": [
-   "95092725",
-   "95092723",
-   "95092717",
-   "95092711"
-  ]
- },
  "items": [
+  {
+   "id": "95092786",
+   "title": "공실 공적임대주택, 입주기준 완화해 무주택자에게 신속히 공급 추진",
+   "section": "주택토지",
+   "date": "2026-12-23",
+   "subs": [
+    "3개월 이상 공실은 소득·자산 기준 적용 없이 무주택자 누구나 입주 가능",
+    "이르면 내년 1월 입주자를 모집하여 신속한 입주 지원"
+   ],
+   "dept": "주거복지지원과",
+   "time": "2026-12-23 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261224%28%EC%A1%B0%EA%B0%84%29_%EA%B3%B5%EC%8B%A4_%EA%B3%B5%EC%A0%81%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D__%EC%9E%85%EC%A3%BC%EA%B8%B0%EC%A4%80_%EC%99%84%ED%99%94%ED%95%B4_%EB%AC%B4%EC%A3%BC%ED%83%9D%EC%9E%90%EC%97%90%EA%B2%8C_%EC%8B%A0%EC%86%8D%ED%9E%88_%EA%B3%B5%EA%B8%89_%EC%B6%94%EC%A7%84%28%EC%A3%BC%EA%B1%B0%EB%B3%B5%EC%A7%80%EC%A7%80%EC%9B%90%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261223_083429_153.hwpx&FileName=261224(조간)_공실_공적임대주택__입주기준_완화해_무주택자에게_신속히_공급_추진(주거복지지원과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092786",
+   "tags": [
+    "공급",
+    "전월세"
+   ]
+  },
+  {
+   "id": "95092778",
+   "title": "‘26년 외국인 부동산 이상거래 기획조사 결과, 위법 의심 행위 543건 적발… 관계기관 통보",
+   "section": "주택토지",
+   "date": "2026-12-22",
+   "subs": [
+    "①해외대출금액, ②체류자격(visa type) 등 신규 정보 활용하여 집중 조사",
+    "’25.6~’26.7 신고된 거래 중 이상거래 840건 조사하여 위법의심행위 543건 적발"
+   ],
+   "dept": "부동산소비자보호기획단",
+   "time": "2026-12-22 16:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261223%28%EC%A1%B0%EA%B0%84%29+_26%EB%85%84+%EC%99%B8%EA%B5%AD%EC%9D%B8+%EC%9D%B4%EC%83%81%EA%B1%B0%EB%9E%98+%EA%B8%B0%ED%9A%8D%EC%A1%B0%EC%82%AC+%EA%B2%B0%EA%B3%BC+%EC%9C%84%EB%B2%95%EC%9D%98%EC%8B%AC%ED%96%89%EC%9C%84+543%EA%B1%B4+%EC%A0%81%EB%B0%9C%28%EB%B6%80%EB%8F%99%EC%82%B0%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EA%B8%B0%ED%9A%8D%EB%8B%A8%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261222_100452_732.hwpx&FileName=261223(조간) _26년 외국인 이상거래 기획조사 결과 위법의심행위 543건 적발(부동산소비자보호기획단).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092778",
+   "tags": [
+    "규제·금융"
+   ]
+  },
+  {
+   "id": "95092779",
+   "title": "민생대전환의 첫 걸음 일자리-서민금융-주거의 「3대 민생 프로젝트」 추진",
+   "section": "일반",
+   "date": "2026-12-22",
+   "subs": [
+    "’27년 총 50조원 규모의 재정 투자 등을 통해 국민 삶을 든든하게 뒷받침하는 ‘소득 안심’, ‘금융 안심’, ‘주거 안심’ 사회 구현, 약 700만명의 국민 수혜예상",
+    "공공·민간 일자리·훈련기회 239만명+α(’27년), 전국민 역량강화 크레딧 지급",
+    "총 31조원 규모(‘27년)의 저리자금, 이자부담 경감, 채무조정 등 서민금융 공급"
+   ],
+   "dept": "미래전략담당관",
+   "time": "2026-12-22 13:32",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261222+%28%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%29+3%EB%8C%80+%EB%AF%BC%EC%83%9D+%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8+%EC%B6%94%EC%A7%84%EB%B0%A9%EC%95%88%E2%98%85.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261222_133615_052.hwpx&FileName=261222 (보도자료) 3대 민생 프로젝트 추진방안★.hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092779",
+   "tags": [
+    "공급"
+   ]
+  },
+  {
+   "id": "95092772",
+   "title": "’27년 1기 신도시 특별정비구역 지정 가능물량 대폭 확대",
+   "section": "국토도시",
+   "date": "2026-12-21",
+   "subs": [
+    "약 9.9만호 지정 가능...기본계획 상 물량 2.2만호 대비 약 7.7만호 증가",
+    "물량 범위 내 특별정비구역 지정 및 후속 인허가 등 차질 없이 추진 예정"
+   ],
+   "dept": "신도시정비지원과",
+   "time": "2026-12-21 14:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261222%28%EC%A1%B0%EA%B0%84%29+27%EB%85%84+1%EA%B8%B0%EC%8B%A0%EB%8F%84%EC%8B%9C+%ED%8A%B9%EB%B3%84%EC%A0%95%EB%B9%84%EA%B5%AC%EC%97%AD+%EC%A7%80%EC%A0%95%EA%B0%80%EB%8A%A5%EB%AC%BC%EB%9F%89+%EB%8C%80%ED%8F%AD+%ED%99%95%EB%8C%80%28%EC%8B%A0%EB%8F%84%EC%8B%9C%EC%A0%95%EB%B9%84%EC%A7%80%EC%9B%90%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261221_083447_825.hwpx&FileName=261222(조간) 27년 1기신도시 특별정비구역 지정가능물량 대폭 확대(신도시정비지원과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092772",
+   "tags": [
+    "공급"
+   ]
+  },
+  {
+   "id": "95092767",
+   "title": "2026년 공동주택 우수관리단지 선정",
+   "section": "주택토지",
+   "date": "2026-12-20",
+   "subs": [
+    "공동체 문화 조성에 기여한 전남광주의 「용산모아엘가에듀파크」 ‘최우수’ 선정"
+   ],
+   "dept": "주택건설운영과",
+   "time": "2026-12-20 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261221%28%EC%A1%B0%EA%B0%84%29+2026%EB%85%84+%EA%B3%B5%EB%8F%99%EC%A3%BC%ED%83%9D+%EC%9A%B0%EC%88%98%EA%B4%80%EB%A6%AC%EB%8B%A8%EC%A7%80+%EC%84%A0%EC%A0%95%28%EC%A3%BC%ED%83%9D%EA%B1%B4%EC%84%A4%EC%9A%B4%EC%98%81%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261218_151230_413.hwpx&FileName=261221(조간) 2026년 공동주택 우수관리단지 선정(주택건설운영과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092767",
+   "tags": [
+    "기타"
+   ]
+  },
+  {
+   "id": "95092764",
+   "title": "인천 제물포역에 주택 3,497호 첫 삽, 도심 공공주택 복합사업 본격화",
+   "section": "주택토지",
+   "date": "2026-12-20",
+   "subs": [
+    "제물포역 역세권에 주택과 상업·편의시설 조성",
+    "서울도 순차 착공… 2030년까지 5만 1천 호 착공 목표"
+   ],
+   "dept": "도심주택정책과",
+   "time": "2026-12-20 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261221%28%EC%A1%B0%EA%B0%84%29+%EC%9D%B8%EC%B2%9C+%EC%A0%9C%EB%AC%BC%ED%8F%AC%EC%97%AD%EC%97%90+%EC%A3%BC%ED%83%9D+3+497%ED%98%B8+%EC%B2%AB+%EC%82%BD++%EB%8F%84%EC%8B%AC+%EA%B3%B5%EA%B3%B5%EC%A3%BC%ED%83%9D+%EB%B3%B5%ED%95%A9%EC%82%AC%EC%97%85+%EB%B3%B8%EA%B2%A9%ED%99%94%28%EB%8F%84%EC%8B%AC%EC%A3%BC%ED%83%9D%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261218_150859_133.hwpx&FileName=261221(조간) 인천 제물포역에 주택 3 497호 첫 삽  도심 공공주택 복합사업 본격화(도심주택정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092764",
+   "tags": [
+    "공급"
+   ]
+  },
   {
    "id": "95092761",
    "title": "[차관동정] 정의경 제2차관, “새 보금자리 들어서는 동부권, 입주에 맞춰 출퇴근길 차질 없이 열어야”",
