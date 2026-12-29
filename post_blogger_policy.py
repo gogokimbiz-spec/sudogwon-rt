@@ -73,17 +73,17 @@ tok = json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token', ur
     'client_id': env['BLOGGER_CLIENT_ID'], 'client_secret': env['BLOGGER_CLIENT_SECRET'],
     'refresh_token': env['BLOGGER_REFRESH_TOKEN'], 'grant_type': 'refresh_token'}).encode()))['access_token']
 H = {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json; charset=utf-8'}
-if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'BLOG_OFF')): print('BLOG_OFF 파일이 있어 블로그 자동 글을 건너뜁니다 (12-21, 애드센스 대비)'); sys.exit(0)
+DRAFT = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'BLOG_OFF'))   # 12-29: BLOG_OFF 있으면(애드센스 심사 중) 주간·월간 글을 공개하지 않고 임시보관(초안)으로만 저장
 API = f"https://www.googleapis.com/blogger/v3/blogs/{env['BLOGGER_BLOG_ID']}/posts"
 q = urllib.request.Request(API + '/search?' + urllib.parse.urlencode({'q': '부동산 정책 ' + S['label'], 'fetchBodies': 'true'}), headers=H)
 items = json.load(urllib.request.urlopen(q)).get('items', [])
 same = [p for p in items if p.get('title', '').startswith('[부동산 정책]') and key in (p.get('content') or '')]
 body = json.dumps({'title': title, 'content': content, 'labels': labels}).encode()
-if same:
+if same and not DRAFT:
     r = urllib.request.urlopen(urllib.request.Request(f"{API}/{same[0]['id']}", data=body, headers=H, method='PUT'))
 else:
-    r = urllib.request.urlopen(urllib.request.Request(API, data=body, headers=H, method='POST'))
+    r = urllib.request.urlopen(urllib.request.Request(API + ('?isDraft=true' if DRAFT else ''), data=body, headers=H, method='POST'))
 post = json.load(r)
-print('게시 완료:', post.get('url'))
-S['blog_url'] = post.get('url')
+print('초안(임시보관)으로 저장:' if DRAFT else '게시 완료:', post.get('url'))
+if not DRAFT: S['blog_url'] = post.get('url')
 json.dump(S, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
