@@ -96,6 +96,16 @@ jobs:
           key: rt-pc-gh-${{ github.run_id }}
           restore-keys: rt-pc-
           enableCrossOsArchive: true
+      - name: 회사 PC 수집본 받기 (rt_fetch_pc.yml 의 가장 최근 성공 실행)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RID=$(gh run list -R "$GITHUB_REPOSITORY" -w rt_fetch_pc.yml -s success -L 1 --json databaseId -q '.[0].databaseId' || true)
+          echo "PC 실행 번호 $RID"
+          if [ -n "$RID" ]; then
+            gh run download "$RID" -R "$GITHUB_REPOSITORY" -n rt_data_pc -D pc_dl && cp -f pc_dl/* . && ls -la rt_data.json rt_cache.json.gz
+          fi
       - name: 국토부 실거래 수집
         id: fetch
         env:
