@@ -56,7 +56,24 @@ def job(args):
         page += 1
     return args, recs
 
-jobs = [(k, c, m) for c in CODES for m in MONTHS for k in ('trade', 'rent')]
+# 2026-12-30: 매일은 최근 3개월만 새로 받고, 나머지 달은 지난 실행 저장본(rt_cache.json.gz, daily.yml 의 actions/cache)을 재사용.
+#   국토부 서버가 느린 날 7개월치(약 1,100번 요청)를 못 버티고 40분 제한에 걸리던 문제 대비.
+#   일요일·저장본 없음·저장본이 7일 넘게 오래됨·FETCH_FULL=1 이면 예전처럼 7개월 전체.
+import gzip
+CACHE = 'rt_cache.json.gz'
+cache = None
+try:
+    _c = json.load(gzip.open(CACHE, 'rt', encoding='utf-8'))
+    if (today - datetime.date.fromisoformat(_c['asof'])).days <= 7:
+        cache = _c
+except Exception as e:
+    print('저장본 없음(또는 읽기 실패) – 7개월 전체 수집:', e)
+FULL = cache is None or today.weekday() == 6 or os.environ.get('FETCH_FULL') == '1'
+FETCH = MONTHS if FULL else MONTHS[-3:]
+OLD = [m for m in MONTHS if m not in FETCH]
+OLDS = {f'{m[:4]}-{m[4:]}' for m in OLD}
+print('수집 방식:', '7개월 전체' if FULL else f'최근 3개월({FETCH[0]}~{FETCH[-1]}) 새로 + 저장본 {len(OLD)}개월 재사용', flush=True)
+jobs = [(k, c, m) for c in CODES for m in FETCH for k in ('trade', 'rent')]
 raw, failed = {'trade': [], 'rent': []}, []
 with ThreadPoolExecutor(3) as ex:
     for (args, recs) in ex.map(job, jobs):
@@ -67,6 +84,9 @@ if failed:  # 한 번 더, 천천히
         a, recs = job(args)
         if recs is not None:
             raw[a[0]].extend(recs); failed.remove(args)
+if not FULL:   # 저장본에서 오래된 달 거래를 가져옴 (날짜 r[1] 의 'YYYY-MM' 기준)
+    for _k in ('trade', 'rent'):
+        raw[_k].extend(r for r in cache['raw'][_k] if r[1][:7] in OLDS)
 print(f'months {MONTHS[0]}~{MONTHS[-1]} jobs {len(jobs)} failed {len(failed)} trade {len(raw["trade"])} rent {len(raw["rent"])}')
 if len(failed) > len(jobs) * 0.05 or not raw['trade']:
     sys.exit('too many failures: ' + str(failed[:5]))
@@ -74,6 +94,9 @@ if len(failed) > len(jobs) * 0.05 or not raw['trade']:
 ok = {'trade': [], 'rent': []}
 for k, c, m in jobs:
     if (k, c, m) not in failed: ok[k].append(f'{c}|{m[:4]}-{m[4:]}')
+if not FULL:
+    for _k in ('trade', 'rent'):
+        ok[_k] += [x for x in cache['ok'][_k] if x.split('|')[1] in OLDS]
 out = {'asof': today.isoformat(), 'ok': ok, 'trade': raw['trade'],
        'jeonse': [[r[0], r[1], r[3], r[4], r[5]] for r in raw['rent'] if r[6] == 0],
        # 2026-11-23: 전세 단지명 – jeonse 와 같은 순서·같은 길이 (매매·전세 갭 카드 build_gap.py 용. 다른 스크립트는 jeonse 5칸을 그대로 씀)
@@ -82,3 +105,5 @@ out = {'asof': today.isoformat(), 'ok': ok, 'trade': raw['trade'],
        'jeonse_x': [r[7:13] for r in raw['rent'] if r[6] == 0],
        'wolse': sum(1 for r in raw['rent'] if r[6] > 0)}
 json.dump(out, open('rt_data.json', 'w', encoding='utf-8'), ensure_ascii=False)
+with gzip.open(CACHE, 'wt', encoding='utf-8') as _f:   # 다음 실행이 재사용할 저장본
+    json.dump({'asof': today.isoformat(), 'raw': raw, 'ok': ok}, _f, ensure_ascii=False)
