@@ -87,7 +87,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 실거래 저장본 불러오기 (12-30: 매일은 최근 3개월만 새로 받고 나머지는 이 저장본 재사용)
+      - name: 실거래 저장본 불러오기 (12-30, 매일은 최근 3개월만 새로 받고 나머지는 이 저장본 재사용)
         uses: actions/cache/restore@v4
         with:
           path: rt_cache.json.gz
