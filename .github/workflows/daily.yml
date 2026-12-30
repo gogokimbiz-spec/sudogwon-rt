@@ -87,22 +87,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 실거래 저장본 불러오기 (12-30, 매일은 최근 3개월만 새로 받고 나머지는 이 저장본 재사용)
+      - name: 실거래 저장본 불러오기 (PC 수집본 포함, 12-31)
         uses: actions/cache/restore@v4
         with:
-          path: rt_cache.json.gz
-          key: rt-cache-${{ github.run_id }}
-          restore-keys: rt-cache-
+          path: |
+            rt_cache.json.gz
+            rt_data.json
+          key: rt-pc-gh-${{ github.run_id }}
+          restore-keys: rt-pc-
+          enableCrossOsArchive: true
       - name: 국토부 실거래 수집
+        id: fetch
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python fetch.py
-        timeout-minutes: 70   # 12-30 처음 7개월 전체 수집이 40분을 넘겨 70분으로 (저장본이 생기면 평소 10~15분). 2026-12-23: 새벽에 국토부 서버가 느려 2시간씩 멈추던 날이 있어 40분에서 끊고 07:41 예비 실행에 맡김
+        run: |
+          # 12-31 회사 PC(rt_fetch_pc.yml, 04:07)가 오늘 수집한 rt_data.json 이 있으면 그대로 씀 (GitHub → 국토부 연결이 자주 끊김)
+          if [ -f rt_data.json ] && python -c "import json,datetime,sys; d=json.load(open('rt_data.json',encoding='utf-8')); t=(datetime.datetime.utcnow()+datetime.timedelta(hours=9)).date().isoformat(); sys.exit(0 if d.get('asof')==t and d.get('trade') else 1)"; then
+            echo '회사 PC 가 오늘 수집한 자료를 씁니다 – 국토부 수집 건너뜀'
+            echo 'used_pc=1' >> "$GITHUB_OUTPUT"
+          else
+            python fetch.py
+          fi
+        timeout-minutes: 70   # 12-30 70분 (저장본 있으면 평소 10~15분). 2026-12-23 처음 40분
       - name: 실거래 저장본 보관 (다음 실행용)
+        if: steps.fetch.outputs.used_pc != '1'
         uses: actions/cache/save@v4
         with:
-          path: rt_cache.json.gz
-          key: rt-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            rt_cache.json.gz
+            rt_data.json
+          key: rt-pc-gh-${{ github.run_id }}-${{ github.run_attempt }}
+          enableCrossOsArchive: true
       - name: 지도 페이지 만들기
         env:
           WATCH_DAYS: ${{ vars.WATCH_DAYS }}
