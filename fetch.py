@@ -21,6 +21,9 @@ BASE = 'https://apis.data.go.kr/1613000/'
 PATH = {'trade': 'RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev', 'rent': 'RTMSDataSvcAptRent/getRTMSDataSvcAptRent'}
 num = lambda s: float((s or '0').replace(',', '').strip() or 0)
 
+from collections import Counter
+FAILS = Counter()   # 12-30: 실패 이유 집계 (코드 22 = 요청 한도 초과, TimeoutError/URLError = 연결 문제)
+
 def get(kind, code, ym, page):
     q = urllib.parse.urlencode({'serviceKey': KEY, 'LAWD_CD': code, 'DEAL_YMD': ym, 'numOfRows': 1000, 'pageNo': page})
     for a in range(8):
@@ -30,8 +33,10 @@ def get(kind, code, ym, page):
             rc = root.findtext('.//resultCode')
             if rc in ('000', '00'):
                 return root
+            FAILS['code ' + str(rc)] += 1
         except Exception as e:
             err = e
+            FAILS[type(e).__name__] += 1
         time.sleep(1 + a)
     return None
 
@@ -73,6 +78,21 @@ FETCH = MONTHS if FULL else MONTHS[-3:]
 OLD = [m for m in MONTHS if m not in FETCH]
 OLDS = {f'{m[:4]}-{m[4:]}' for m in OLD}
 print('수집 방식:', '7개월 전체' if FULL else f'최근 3개월({FETCH[0]}~{FETCH[-1]}) 새로 + 저장본 {len(OLD)}개월 재사용', flush=True)
+# 12-30: 시작 전 1번 점검 – 키 한도 초과(22)·서비스 오류면 40분 동안 헛돌지 말고 바로 멈추고 이유를 남김
+_t0 = time.time()
+try:
+    _q = urllib.parse.urlencode({'serviceKey': KEY, 'LAWD_CD': '11110', 'DEAL_YMD': MONTHS[-1], 'numOfRows': 1, 'pageNo': 1})
+    with urllib.request.urlopen(BASE + PATH['trade'] + '?' + _q, timeout=60) as _r:
+        _root = ET.fromstring(_r.read())
+    _rc = _root.findtext('.//resultCode') or _root.findtext('.//returnReasonCode')
+    _msg = (_root.findtext('.//resultMsg') or _root.findtext('.//returnAuthMsg') or _root.findtext('.//errMsg') or '')[:100]
+    print(f'국토부 점검: 코드 {_rc} {_msg} ({time.time() - _t0:.1f}초)', flush=True)
+    if _rc not in ('000', '00'):
+        sys.exit(f'국토부 API 응답 이상(코드 {_rc} {_msg}) – 22 이면 오늘 요청 한도 초과')
+except SystemExit:
+    raise
+except Exception as e:
+    print(f'국토부 점검 연결 실패 ({time.time() - _t0:.1f}초): {e}', flush=True)
 jobs = [(k, c, m) for c in CODES for m in FETCH for k in ('trade', 'rent')]
 raw, failed = {'trade': [], 'rent': []}, []
 with ThreadPoolExecutor(3) as ex:
@@ -87,6 +107,7 @@ if failed:  # 한 번 더, 천천히
 if not FULL:   # 저장본에서 오래된 달 거래를 가져옴 (날짜 r[1] 의 'YYYY-MM' 기준)
     for _k in ('trade', 'rent'):
         raw[_k].extend(r for r in cache['raw'][_k] if r[1][:7] in OLDS)
+print('실패 이유(누적):', dict(FAILS.most_common(5)), flush=True)
 print(f'months {MONTHS[0]}~{MONTHS[-1]} jobs {len(jobs)} failed {len(failed)} trade {len(raw["trade"])} rent {len(raw["rent"])}')
 if len(failed) > len(jobs) * 0.05 or not raw['trade']:
     sys.exit('too many failures: ' + str(failed[:5]))
