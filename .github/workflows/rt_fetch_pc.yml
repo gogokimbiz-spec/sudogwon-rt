@@ -52,3 +52,11 @@ jobs:
             rt_data.json
           key: rt-pc-${{ github.run_id }}-${{ github.run_attempt }}
           enableCrossOsArchive: true
+      - name: 오늘 자료를 daily.yml 로 넘기기 (OS 가 달라 cache 대신 artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rt_data_pc
+          path: |
+            rt_data.json
+            rt_cache.json.gz
+          retention-days: 3
