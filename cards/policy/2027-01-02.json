@@ -1,0 +1,107 @@
+{
+ "key": "2026-12-28_policy",
+ "day": "2027-01-02",
+ "week_start": "2026-12-28",
+ "label": "12월 5주차",
+ "range": "12.28~1.2",
+ "total": 8,
+ "rows": [
+  {
+   "id": "95092824",
+   "title": "태릉CC부터 쪽방촌 사업까지 속도 낸다…도심 사업 곳곳 본궤도",
+   "date": "2026-12-30",
+   "dept": "주택공급정책과",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092824",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261230%28%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%29_%ED%83%9C%EB%A6%89CC%EB%B6%80%ED%84%B0_%EC%AA%BD%EB%B0%A9%EC%B4%8C_%EC%82%AC%EC%97%85%EA%B9%8C%EC%A7%80_%EC%86%8D%EB%8F%84%EB%82%B8%EB%8B%A4_%EB%8F%84%EC%8B%AC_%EC%82%AC%EC%97%85_%EA%B3%B3%EA%B3%B3_%EB%B3%B8%EA%B6%A4%EB%8F%84%28%EC%A3%BC%ED%83%9D%EA%B3%B5%EA%B8%89%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "tags": [
+    "공급",
+    "청약·분양"
+   ],
+   "section": "주택토지",
+   "short": "태릉CC부터 쪽방촌 사업까지 속도 낸다 · 도심 사업 곳곳 본궤도",
+   "summary": [
+    "태릉CC 세계유산영향평가 완료, 도심복합사업 첫 착공 등 도심 공급 가시화",
+    "내년 든든전세 4.5천호 모집, 미분양 최대 3천호 매입 공고…전월세 안정조치 본격화",
+    "흩어진 주택공급 정보를 한곳에…국민 누구나 이용할 수 있는 디지털 상황판 공개"
+   ],
+   "tag": "공급"
+  },
+  {
+   "id": "95092819",
+   "title": "국민 주거안정을 위한 공적임대주택 공급에 속도를 낸다",
+   "date": "2026-12-30",
+   "dept": "주택기금과",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092819",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261231%28%EC%A1%B0%EA%B0%84%29_%EA%B5%AD%EB%AF%BC_%EC%A3%BC%EA%B1%B0%EC%95%88%EC%A0%95%EC%9D%84_%EC%9C%84%ED%95%9C_%EA%B3%B5%EC%A0%81%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D_%EA%B3%B5%EA%B8%89%EC%97%90_%EC%86%8D%EB%8F%84%EB%A5%BC_%EB%82%B8%EB%8B%A4%28%EC%A3%BC%ED%83%9D%EA%B8%B0%EA%B8%88%EA%B3%BC_%EB%93%B1%29.pdf",
+   "tags": [
+    "공급",
+    "전월세"
+   ],
+   "section": "주택토지",
+   "short": "국민 주거안정을 위한 공적임대주택 공급에 속도를 낸다",
+   "summary": [
+    "든든전세주택 900호 입주자 모집… ’27년 4,500호 공급 추진",
+    "준공 후 미분양 아파트 최대 3천호 매입… 수도권 비규제지역까지 확대",
+    "공공지원 민간임대주택 3천호 규모 민간제안 공모 착수"
+   ],
+   "tag": "공급"
+  }
+ ],
+ "others": [
+  {
+   "id": "95092814",
+   "title": "정비사업 조합 위법행위 특별현장점검 결과",
+   "date": "2026-12-29",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092814",
+   "tags": [
+    "정비사업",
+    "규제·금융"
+   ]
+  },
+  {
+   "id": "95092800",
+   "title": "3기 신도시 인천계양·부천대장 광역교통 개선대책 추진방안 발표",
+   "date": "2026-12-28",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092800",
+   "tags": [
+    "공급"
+   ]
+  },
+  {
+   "id": "95092803",
+   "title": "주택 공급 · 고속철도 서비스 혁신 등 국민 체감 성과 16건 특별 포상",
+   "date": "2026-12-28",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092803",
+   "tags": [
+    "공급"
+   ]
+  },
+  {
+   "id": "95092827",
+   "title": "‘26년 11월 주택통계",
+   "date": "2026-12-31",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092827",
+   "tags": [
+    "통계·동향"
+   ]
+  },
+  {
+   "id": "95092821",
+   "title": "‘26년 하반기 특화주택 공모사업 선정결과",
+   "date": "2026-12-30",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092821",
+   "tags": [
+    "기타"
+   ]
+  },
+  {
+   "id": "95092807",
+   "title": "아파트와 빌라 사이, 새로운 도심주택 대안 찾는다 저층주거지 대안개발을 위한 토론회 개최",
+   "date": "2026-12-29",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092807",
+   "tags": [
+    "기타"
+   ]
+  }
+ ]
+}

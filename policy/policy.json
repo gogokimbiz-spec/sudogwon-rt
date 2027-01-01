@@ -1,7 +1,22 @@
 {
- "updated": "2026-12-26 00:58",
+ "updated": "2027-01-02 01:55",
  "source": "국토교통부 보도자료 (공공누리 제1유형)",
  "this_week": {
+  "start": "2026-12-28",
+  "label": "12월 5주차",
+  "ids": [
+   "95092827",
+   "95092831",
+   "95092824",
+   "95092821",
+   "95092819",
+   "95092814",
+   "95092807",
+   "95092800",
+   "95092803"
+  ]
+ },
+ "last_week": {
   "start": "2026-12-21",
   "label": "12월 4주차",
   "ids": [
@@ -11,21 +26,172 @@
    "95092772"
   ]
  },
- "last_week": {
-  "start": "2026-12-14",
-  "label": "12월 3주차",
-  "ids": [
-   "95092767",
-   "95092764",
-   "95092761",
-   "95092757",
-   "95092753",
-   "95092739",
-   "95092738",
-   "95092737"
-  ]
- },
  "items": [
+  {
+   "id": "95092827",
+   "title": "‘26년 11월 주택통계",
+   "section": "주택토지",
+   "date": "2026-12-31",
+   "subs": [],
+   "dept": "주택정책과",
+   "time": "2026-12-31 06:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261231%28%EC%84%9D%EA%B0%84%29_26%EB%85%84_11%EC%9B%94_%EC%A3%BC%ED%83%9D%ED%86%B5%EA%B3%84%28%EC%A3%BC%ED%83%9D%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261230_141631_958.hwpx&FileName=261231(석간)_26년_11월_주택통계(주택정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092827",
+   "tags": [
+    "통계·동향"
+   ]
+  },
+  {
+   "id": "95092831",
+   "title": "[장관동정] 홍지선 장관, 취임 100일 현장 행보… “2027년은 국민이 변화를 체감하는 해로”",
+   "section": "주택토지",
+   "date": "2026-12-30",
+   "subs": [
+    "3기 신도시 고양창릉 방문, 주택 착공·입주 이행 점검 및 주거복지 강화 당부",
+    "GTX-A 창릉역 공사 점검, ‘30년 개통일정 준수와 개통 전 입주민 교통대책 주문",
+    "용산역 찾아 코레일 자회사 통합 이후 서비스 개선 상황 점검"
+   ],
+   "dept": "주택정책과",
+   "time": "2026-12-30 18:27",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261230%28%EB%8F%99%EC%A0%95%29+%ED%99%8D%EC%A7%80%EC%84%A0+%EC%9E%A5%EA%B4%80%2C+%EC%B7%A8%EC%9E%84+100%EC%9D%BC+%ED%98%84%EC%9E%A5+%ED%96%89%EB%B3%B4+2027%EB%85%84%EC%9D%80+%EA%B5%AD%EB%AF%BC%EC%9D%B4+%EB%B3%80%ED%99%94%EB%A5%BC+%EC%B2%B4%EA%B0%90%ED%95%98%EB%8A%94+%ED%95%B4%EB%A1%9C%28%EC%A3%BC%ED%83%9D%EC%A0%95%EC%B1%85%EA%B3%BC+%EB%93%B1%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261230_182751_507.hwpx&FileName=261230(동정) 홍지선 장관, 취임 100일 현장 행보 2027년은 국민이 변화를 체감하는 해로(주택정책과 등).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092831",
+   "tags": [
+    "동정",
+    "공급",
+    "전월세"
+   ]
+  },
+  {
+   "id": "95092824",
+   "title": "태릉CC부터 쪽방촌 사업까지 속도 낸다…도심 사업 곳곳 본궤도",
+   "section": "주택토지",
+   "date": "2026-12-30",
+   "subs": [
+    "태릉CC 세계유산영향평가 완료, 도심복합사업 첫 착공 등 도심 공급 가시화",
+    "내년 든든전세 4.5천호 모집, 미분양 최대 3천호 매입 공고…전월세 안정조치 본격화",
+    "흩어진 주택공급 정보를 한곳에…국민 누구나 이용할 수 있는 디지털 상황판 공개"
+   ],
+   "dept": "주택공급정책과",
+   "time": "2026-12-30 11:30",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261230%28%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C%29_%ED%83%9C%EB%A6%89CC%EB%B6%80%ED%84%B0_%EC%AA%BD%EB%B0%A9%EC%B4%8C_%EC%82%AC%EC%97%85%EA%B9%8C%EC%A7%80_%EC%86%8D%EB%8F%84%EB%82%B8%EB%8B%A4_%EB%8F%84%EC%8B%AC_%EC%82%AC%EC%97%85_%EA%B3%B3%EA%B3%B3_%EB%B3%B8%EA%B6%A4%EB%8F%84%28%EC%A3%BC%ED%83%9D%EA%B3%B5%EA%B8%89%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261230_084604_224.hwpx&FileName=261230(보도자료)_태릉CC부터_쪽방촌_사업까지_속도낸다_도심_사업_곳곳_본궤도(주택공급정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092824",
+   "tags": [
+    "공급",
+    "청약·분양"
+   ]
+  },
+  {
+   "id": "95092821",
+   "title": "‘26년 하반기 특화주택 공모사업 선정결과",
+   "section": "주택토지",
+   "date": "2026-12-30",
+   "subs": [
+    "주거와 돌봄·일자리 서비스를 함께 제공하는 특화주택 18개 사업 선정"
+   ],
+   "dept": "청년주거정책과",
+   "time": "2026-12-30 11:30",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261231%28%EC%A1%B0%EA%B0%84%29_26%EB%85%84_%ED%95%98%EB%B0%98%EA%B8%B0_%ED%8A%B9%ED%99%94%EC%A3%BC%ED%83%9D_%EC%84%A0%EC%A0%95%EA%B2%B0%EA%B3%BC%28%EC%B2%AD%EB%85%84%EC%A3%BC%EA%B1%B0%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261230_084036_509.hwpx&FileName=261231(조간)_26년_하반기_특화주택_선정결과(청년주거정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092821",
+   "tags": [
+    "기타"
+   ]
+  },
+  {
+   "id": "95092819",
+   "title": "국민 주거안정을 위한 공적임대주택 공급에 속도를 낸다",
+   "section": "주택토지",
+   "date": "2026-12-30",
+   "subs": [
+    "든든전세주택 900호 입주자 모집… ’27년 4,500호 공급 추진",
+    "준공 후 미분양 아파트 최대 3천호 매입… 수도권 비규제지역까지 확대",
+    "공공지원 민간임대주택 3천호 규모 민간제안 공모 착수"
+   ],
+   "dept": "주택기금과",
+   "time": "2026-12-30 11:30",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261231%28%EC%A1%B0%EA%B0%84%29_%EA%B5%AD%EB%AF%BC_%EC%A3%BC%EA%B1%B0%EC%95%88%EC%A0%95%EC%9D%84_%EC%9C%84%ED%95%9C_%EA%B3%B5%EC%A0%81%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D_%EA%B3%B5%EA%B8%89%EC%97%90_%EC%86%8D%EB%8F%84%EB%A5%BC_%EB%82%B8%EB%8B%A4%28%EC%A3%BC%ED%83%9D%EA%B8%B0%EA%B8%88%EA%B3%BC_%EB%93%B1%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261230_083220_933.hwpx&FileName=261231(조간)_국민_주거안정을_위한_공적임대주택_공급에_속도를_낸다(주택기금과_등).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092819",
+   "tags": [
+    "공급",
+    "전월세"
+   ]
+  },
+  {
+   "id": "95092814",
+   "title": "정비사업 조합 위법행위 특별현장점검 결과",
+   "section": "주택토지",
+   "date": "2026-12-29",
+   "subs": [
+    "15개 사업장에서 위법행위 244건 적발, 총회 의결 없는 계약 등 38건 수사의뢰 예정",
+    "공사비 검증 강화 및 조합 운영 투명성 제고를 위한 후속조치 추진"
+   ],
+   "dept": "신도시정비기획과",
+   "time": "2026-12-29 14:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261230%28%EC%A1%B0%EA%B0%84%29+%EC%A0%95%EB%B9%84%EC%82%AC%EC%97%85+%EC%A1%B0%ED%95%A9+%EC%9C%84%EB%B2%95%ED%96%89%EC%9C%84+%ED%8A%B9%EB%B3%84%ED%98%84%EC%9E%A5%EC%A0%90%EA%B2%80+%EA%B2%B0%EA%B3%BC%28%EC%8B%A0%EB%8F%84%EC%8B%9C%EC%A0%95%EB%B9%84%EA%B8%B0%ED%9A%8D%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261229_090805_837.hwpx&FileName=261230(조간) 정비사업 조합 위법행위 특별현장점검 결과(신도시정비기획과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092814",
+   "tags": [
+    "정비사업",
+    "규제·금융"
+   ]
+  },
+  {
+   "id": "95092807",
+   "title": "아파트와 빌라 사이, 새로운 도심주택 대안 찾는다 저층주거지 대안개발을 위한 토론회 개최",
+   "section": "건설",
+   "date": "2026-12-29",
+   "subs": [
+    "국가건축정책위원회, 중간주택의 유형으로 ‘도심블록형 기본주택’ 논의"
+   ],
+   "dept": "건축혁신기획과",
+   "time": "2026-12-29 06:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261229%28%EC%84%9D%EA%B0%84%29_%EC%A0%80%EC%B8%B5%EC%A3%BC%EA%B1%B0%EC%A7%80_%EB%8C%80%EC%95%88%EA%B0%9C%EB%B0%9C%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%86%A0%EB%A1%A0%ED%9A%8C_%EA%B0%9C%EC%B5%9C%28%EA%B1%B4%EC%B6%95%EB%AC%B8%ED%99%94%EA%B2%BD%EA%B4%80%EA%B3%BC_%EB%93%B1%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261228_140541_182.hwpx&FileName=261229(석간)_저층주거지_대안개발을_위한_토론회_개최(건축문화경관과_등).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092807",
+   "tags": [
+    "기타"
+   ]
+  },
+  {
+   "id": "95092800",
+   "title": "3기 신도시 인천계양·부천대장 광역교통 개선대책 추진방안 발표",
+   "section": "교통물류",
+   "date": "2026-12-28",
+   "subs": [
+    "인천계양 지구 S-BRT 대신 대장홍대선 연장으로 변경 추진",
+    "벌말로, 경명대로, 오정로 등 신속추진TF 가동으로 적기준공",
+    "인천계양 첫입주… 출퇴근 셔틀버스 운행, 강남행 광역급행버스 8월 개통"
+   ],
+   "dept": "광역교통정책과",
+   "time": "2026-12-28 14:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261229%28%EC%A1%B0%EA%B0%84%29_3%EA%B8%B0_%EC%8B%A0%EB%8F%84%EC%8B%9C_%EC%9D%B8%EC%B2%9C%EA%B3%84%EC%96%91%EB%B6%80%EC%B2%9C%EB%8C%80%EC%9E%A5_%EA%B4%91%EC%97%AD%EA%B5%90%ED%86%B5_%EA%B0%9C%EC%84%A0%EB%8C%80%EC%B1%85_%EC%B6%94%EC%A7%84%EB%B0%A9%EC%95%88_%EB%B0%9C%ED%91%9C%28%EA%B4%91%EC%97%AD%EA%B5%90%ED%86%B5%EC%A0%95%EC%B1%85%EA%B3%BC%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261228_083724_290.hwpx&FileName=261229(조간)_3기_신도시_인천계양부천대장_광역교통_개선대책_추진방안_발표(광역교통정책과).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092800",
+   "tags": [
+    "공급"
+   ]
+  },
+  {
+   "id": "95092803",
+   "title": "주택 공급 · 고속철도 서비스 혁신 등 국민 체감 성과 16건 특별 포상",
+   "section": "일반",
+   "date": "2026-12-28",
+   "subs": [
+    "수도권 우수입지 내 주택공급 확대·고속철도 서비스 혁신 등 선정"
+   ],
+   "dept": "혁신행정담당관",
+   "time": "2026-12-28 11:00",
+   "pdf": "https://www.molit.go.kr/LCMS/DWN.jsp?fold=koreaNews/mobile/file&fileName=261229%28%EC%A1%B0%EA%B0%84%29+%EC%A3%BC%ED%83%9D%EA%B3%B5%EA%B8%89%C2%B7%EA%B3%A0%EC%86%8D%EC%B2%A0%EB%8F%84+%EC%84%9C%EB%B9%84%EC%8A%A4+%ED%98%81%EC%8B%A0+%EB%93%B1+%EA%B5%AD%EB%AF%BC%EC%B2%B4%EA%B0%90+%EC%84%B1%EA%B3%BC+16%EA%B1%B4+%ED%8A%B9%EB%B3%84+%ED%8F%AC%EC%83%81%28%ED%98%81%EC%8B%A0%ED%96%89%EC%A0%95%EB%8B%B4%EB%8B%B9%EA%B4%80%29.pdf",
+   "hwp": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FilePath=/upload/portal/DextUpload/202612/20261228_094507_397.hwpx&FileName=261229(조간) 주택공급·고속철도 서비스 혁신 등 국민체감 성과 16건 특별 포상(혁신행정담당관).hwpx",
+   "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092803",
+   "tags": [
+    "공급"
+   ]
+  },
   {
    "id": "95092786",
    "title": "공실 공적임대주택, 입주기준 완화해 무주택자에게 신속히 공급 추진",
