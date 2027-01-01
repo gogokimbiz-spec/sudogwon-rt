@@ -1,0 +1,41 @@
+name: 블로그 직접 글 올리기 (수동)
+
+# 사용자가 확인한 '직접 다듬은 글'만 올리는 용도 (BLOG_OFF 와 상관없이). 자동 글은 계속 BLOG_OFF 로 멈춤.
+# html = 저장소 안 파일 경로 (예: blog/manual/2027-01-01_ep07.html)
+on:
+  workflow_dispatch:
+    inputs:
+      html:
+        description: '글 HTML 파일 경로'
+        required: true
+      title:
+        description: '제목'
+        required: true
+      labels:
+        description: '라벨 (쉼표로)'
+        default: '단지 맞대결,아파트 실거래가,부동산'
+      draft:
+        description: '임시보관으로만? (yes/no)'
+        type: choice
+        options: ['no', 'yes']
+        default: 'no'
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 블로그에 올리기
+        env:
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          IN_HTML: ${{ inputs.html }}
+          IN_TITLE: ${{ inputs.title }}
+          IN_LABELS: ${{ inputs.labels }}
+        run: python blog_manual.py "$IN_HTML" "$IN_TITLE" "$IN_LABELS" ${{ inputs.draft == 'yes' && 'draft' || '' }}
